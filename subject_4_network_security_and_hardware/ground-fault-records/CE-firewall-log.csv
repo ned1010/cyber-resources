@@ -1,0 +1,305 @@
+time,log_source,device,event_id,type,severity,src_ip,dst_ip,dst_port,action,message
+2026-10-12 01:00:10,firewall,CE-FW-01,FW-10300,log,low,193.32.162.70,10.20.0.2,23,BLOCK,Inbound connection blocked (BLOCK-LIST)
+2026-10-12 02:02:50,firewall,CE-FW-01,FW-10301,log,info,10.20.20.10,203.0.113.40,443,ALLOW,ChargeLink download from firmware vendor (SCHEDULE-UPDATE)
+2026-10-12 02:03:30,firewall,CE-FW-01,FW-10302,alert,high,10.20.20.10,203.0.113.40,443,ALERT,IDS-2201 Unusual large data transfer
+2026-10-12 02:24:20,firewall,CE-FW-01,FW-10303,log,low,80.94.95.112,10.20.0.2,23,BLOCK,Inbound connection blocked (BLOCK-LIST)
+2026-10-12 03:36:19,firewall,CE-FW-01,FW-10304,log,info,10.20.40.21,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-12 07:54:40,firewall,CE-FW-01,FW-10305,log,low,193.32.162.70,10.20.0.2,3389,BLOCK,Inbound connection blocked (BLOCK-LIST)
+2026-10-12 08:58:47,firewall,CE-FW-01,FW-10306,log,info,10.20.10.21,142.250.66.78,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-12 09:24:36,firewall,CE-FW-01,FW-10307,log,info,10.20.10.21,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-12 10:22:34,firewall,CE-FW-01,FW-10308,log,info,10.20.10.23,142.250.66.78,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-12 10:49:04,firewall,CE-FW-01,FW-10309,log,info,10.20.10.22,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-12 11:18:45,firewall,CE-FW-01,FW-10310,log,info,10.20.10.22,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-12 12:09:41,firewall,CE-FW-01,FW-10311,log,info,10.20.10.22,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-12 12:13:17,firewall,CE-FW-01,FW-10312,log,info,10.20.10.23,142.250.66.78,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-12 12:15:10,firewall,CE-FW-01,FW-10313,log,info,10.20.10.23,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-12 12:30:35,firewall,CE-FW-01,FW-10314,log,info,10.20.40.20,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-12 12:34:25,firewall,CE-FW-01,FW-10315,log,info,10.20.10.21,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-12 13:24:33,firewall,CE-FW-01,FW-10316,log,info,10.20.10.23,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-12 13:47:25,firewall,CE-FW-01,FW-10317,log,info,10.20.40.13,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-12 14:26:06,firewall,CE-FW-01,FW-10318,log,info,10.20.10.23,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-12 14:36:37,firewall,CE-FW-01,FW-10319,log,info,10.20.40.12,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-12 15:04:10,firewall,CE-FW-01,FW-10320,log,info,10.20.10.22,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-12 15:11:31,firewall,CE-FW-01,FW-10321,log,info,10.20.10.22,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-12 15:13:31,firewall,CE-FW-01,FW-10322,log,info,10.20.10.21,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-12 15:20:04,firewall,CE-FW-01,FW-10323,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-12 15:43:33,firewall,CE-FW-01,FW-10324,log,info,10.20.10.21,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-12 16:23:04,firewall,CE-FW-01,FW-10325,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-12 16:53:58,firewall,CE-FW-01,FW-10326,log,info,10.20.10.22,142.250.66.78,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-12 17:22:04,firewall,CE-FW-01,FW-10327,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-12 18:05:01,firewall,CE-FW-01,FW-10328,log,info,10.20.40.19,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-12 18:20:04,firewall,CE-FW-01,FW-10329,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-12 19:18:04,firewall,CE-FW-01,FW-10330,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-12 19:43:04,firewall,CE-FW-01,FW-10331,log,info,10.20.40.11,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-12 20:15:04,firewall,CE-FW-01,FW-10332,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-12 21:12:04,firewall,CE-FW-01,FW-10333,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-12 22:12:04,firewall,CE-FW-01,FW-10334,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-12 23:09:04,firewall,CE-FW-01,FW-10335,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-13 00:06:04,firewall,CE-FW-01,FW-10336,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-13 04:08:04,firewall,CE-FW-01,FW-10337,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-13 05:06:04,firewall,CE-FW-01,FW-10338,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-13 05:49:56,firewall,CE-FW-01,FW-10339,log,info,10.20.40.15,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-13 06:05:04,firewall,CE-FW-01,FW-10340,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-13 07:04:04,firewall,CE-FW-01,FW-10341,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-13 07:48:55,firewall,CE-FW-01,FW-10342,log,info,10.20.40.20,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-13 08:04:04,firewall,CE-FW-01,FW-10343,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-13 08:08:13,firewall,CE-FW-01,FW-10344,log,info,10.20.10.22,142.250.66.78,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-13 08:29:13,firewall,CE-FW-01,FW-10345,log,info,10.20.10.22,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-13 08:43:21,firewall,CE-FW-01,FW-10346,log,info,10.20.10.23,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-13 09:02:04,firewall,CE-FW-01,FW-10347,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-13 09:38:07,firewall,CE-FW-01,FW-10348,log,low,193.32.162.70,10.20.0.2,23,BLOCK,Inbound connection blocked (BLOCK-LIST)
+2026-10-13 09:38:07,firewall,CE-FW-01,FW-10349,log,low,193.32.162.70,10.20.0.2,23,BLOCK,Inbound connection blocked (BLOCK-LIST)
+2026-10-13 10:02:04,firewall,CE-FW-01,FW-10350,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-13 10:16:55,firewall,CE-FW-01,FW-10351,log,info,10.20.10.22,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-13 10:42:07,firewall,CE-FW-01,FW-10352,log,info,10.20.10.23,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-13 11:05:04,firewall,CE-FW-01,FW-10353,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-13 11:33:10,firewall,CE-FW-01,FW-10354,log,info,10.20.10.22,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-13 12:05:04,firewall,CE-FW-01,FW-10355,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-13 12:27:10,firewall,CE-FW-01,FW-10356,log,info,10.20.10.22,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-13 12:49:20,firewall,CE-FW-01,FW-10357,log,info,10.20.10.23,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-13 13:03:04,firewall,CE-FW-01,FW-10358,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-13 13:17:14,firewall,CE-FW-01,FW-10359,log,info,10.20.10.22,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-13 13:59:04,firewall,CE-FW-01,FW-10360,log,info,10.20.10.21,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-13 14:05:04,firewall,CE-FW-01,FW-10361,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-13 14:14:53,firewall,CE-FW-01,FW-10362,log,info,10.20.10.21,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-13 14:19:48,firewall,CE-FW-01,FW-10363,log,low,193.32.162.70,10.20.0.2,23,BLOCK,Inbound connection blocked (BLOCK-LIST)
+2026-10-13 15:00:25,firewall,CE-FW-01,FW-10364,log,info,10.20.10.23,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-13 15:01:32,firewall,CE-FW-01,FW-10365,log,info,10.20.10.21,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-13 15:02:04,firewall,CE-FW-01,FW-10366,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-13 15:08:50,firewall,CE-FW-01,FW-10367,log,info,10.20.40.21,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-13 15:10:18,firewall,CE-FW-01,FW-10368,log,info,10.20.10.22,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-13 15:10:45,firewall,CE-FW-01,FW-10369,log,info,10.20.10.21,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-13 15:13:14,firewall,CE-FW-01,FW-10370,log,info,10.20.10.23,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-13 15:28:31,firewall,CE-FW-01,FW-10371,log,info,10.20.10.22,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-13 15:58:26,firewall,CE-FW-01,FW-10372,log,info,10.20.10.23,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-13 16:00:04,firewall,CE-FW-01,FW-10373,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-13 16:08:47,firewall,CE-FW-01,FW-10374,log,info,10.20.10.23,142.250.66.78,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-13 16:12:02,firewall,CE-FW-01,FW-10375,log,info,10.20.10.21,142.250.66.78,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-13 16:52:25,firewall,CE-FW-01,FW-10376,log,info,10.20.10.21,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-13 16:59:04,firewall,CE-FW-01,FW-10377,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-13 17:57:04,firewall,CE-FW-01,FW-10378,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-13 18:56:04,firewall,CE-FW-01,FW-10379,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-13 19:28:53,firewall,CE-FW-01,FW-10380,log,info,10.20.40.16,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-13 19:58:04,firewall,CE-FW-01,FW-10381,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-13 20:56:04,firewall,CE-FW-01,FW-10382,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-13 21:53:04,firewall,CE-FW-01,FW-10383,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-13 22:50:04,firewall,CE-FW-01,FW-10384,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-13 23:07:30,firewall,CE-FW-01,FW-10385,log,info,10.20.40.17,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-13 23:49:04,firewall,CE-FW-01,FW-10386,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-14 00:49:04,firewall,CE-FW-01,FW-10387,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-14 01:49:04,firewall,CE-FW-01,FW-10388,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-14 02:02:27,firewall,CE-FW-01,FW-10389,log,info,10.20.20.10,203.0.113.40,443,ALLOW,ChargeLink download from firmware vendor (SCHEDULE-UPDATE)
+2026-10-14 02:03:07,firewall,CE-FW-01,FW-10390,alert,high,10.20.20.10,203.0.113.40,443,ALERT,IDS-2201 Unusual large data transfer
+2026-10-14 02:47:04,firewall,CE-FW-01,FW-10391,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-14 03:08:02,firewall,CE-FW-01,FW-10392,log,info,10.20.40.18,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-14 03:48:04,firewall,CE-FW-01,FW-10393,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-14 04:50:04,firewall,CE-FW-01,FW-10394,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-14 05:51:04,firewall,CE-FW-01,FW-10395,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-14 06:54:04,firewall,CE-FW-01,FW-10396,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-14 07:57:04,firewall,CE-FW-01,FW-10397,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-14 08:04:22,firewall,CE-FW-01,FW-10398,log,info,10.20.10.21,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-14 08:56:04,firewall,CE-FW-01,FW-10399,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-14 09:25:43,firewall,CE-FW-01,FW-10400,log,info,10.20.10.21,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-14 09:58:04,firewall,CE-FW-01,FW-10401,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-14 10:17:17,firewall,CE-FW-01,FW-10402,log,low,193.32.162.70,10.20.0.2,23,BLOCK,Inbound connection blocked (BLOCK-LIST)
+2026-10-14 10:42:43,firewall,CE-FW-01,FW-10403,log,info,10.20.10.22,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-14 10:59:04,firewall,CE-FW-01,FW-10404,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-14 11:02:24,firewall,CE-FW-01,FW-10405,log,info,10.20.10.22,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-14 11:20:41,firewall,CE-FW-01,FW-10406,log,info,10.20.10.23,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-14 11:37:53,firewall,CE-FW-01,FW-10407,log,info,10.20.10.23,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-14 11:50:30,firewall,CE-FW-01,FW-10408,log,info,10.20.10.22,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-14 11:50:49,firewall,CE-FW-01,FW-10409,log,info,10.20.10.23,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-14 12:02:04,firewall,CE-FW-01,FW-10410,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-14 12:15:52,firewall,CE-FW-01,FW-10411,log,info,10.20.10.23,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-14 12:44:25,firewall,CE-FW-01,FW-10412,log,info,10.20.10.22,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-14 12:56:33,firewall,CE-FW-01,FW-10413,log,low,193.32.162.70,10.20.0.2,23,BLOCK,Inbound connection blocked (BLOCK-LIST)
+2026-10-14 13:00:41,firewall,CE-FW-01,FW-10414,log,info,10.20.10.21,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-14 13:01:04,firewall,CE-FW-01,FW-10415,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-14 13:59:04,firewall,CE-FW-01,FW-10416,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-14 14:17:04,firewall,CE-FW-01,FW-10417,log,info,10.20.10.21,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-14 14:25:41,firewall,CE-FW-01,FW-10418,log,info,10.20.10.23,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-14 14:34:24,firewall,CE-FW-01,FW-10419,log,info,10.20.40.12,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-14 15:00:04,firewall,CE-FW-01,FW-10420,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-14 15:36:16,firewall,CE-FW-01,FW-10421,log,info,10.20.10.23,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-14 15:45:29,firewall,CE-FW-01,FW-10422,log,info,10.20.10.21,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-14 15:58:04,firewall,CE-FW-01,FW-10423,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-14 16:07:18,firewall,CE-FW-01,FW-10424,log,info,10.20.10.22,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-14 16:55:04,firewall,CE-FW-01,FW-10425,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-14 17:53:04,firewall,CE-FW-01,FW-10426,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-14 17:58:39,firewall,CE-FW-01,FW-10427,log,info,10.20.40.21,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-14 18:51:29,firewall,CE-FW-01,FW-10428,log,info,10.20.40.19,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-14 18:53:04,firewall,CE-FW-01,FW-10429,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-14 19:52:04,firewall,CE-FW-01,FW-10430,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-14 20:53:04,firewall,CE-FW-01,FW-10431,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-14 21:18:53,firewall,CE-FW-01,FW-10432,log,info,10.20.40.15,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-14 21:40:07,firewall,CE-FW-01,FW-10433,log,medium,10.20.30.57,10.20.20.10,21,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:40:14,firewall,CE-FW-01,FW-10434,log,medium,10.20.30.57,10.20.20.10,22,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:40:21,firewall,CE-FW-01,FW-10435,log,medium,10.20.30.57,10.20.20.10,23,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:40:28,firewall,CE-FW-01,FW-10436,log,medium,10.20.30.57,10.20.20.10,25,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:40:35,firewall,CE-FW-01,FW-10437,log,medium,10.20.30.57,10.20.20.10,53,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:40:42,firewall,CE-FW-01,FW-10438,log,medium,10.20.30.57,10.20.20.10,80,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:40:49,firewall,CE-FW-01,FW-10439,log,medium,10.20.30.57,10.20.20.10,110,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:40:56,firewall,CE-FW-01,FW-10440,log,medium,10.20.30.57,10.20.20.10,135,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:41:00,firewall,CE-FW-01,FW-10441,alert,high,10.20.30.57,10.20.20.10,,ALERT,IDS-1004 Port scan detected
+2026-10-14 21:41:03,firewall,CE-FW-01,FW-10442,log,medium,10.20.30.57,10.20.20.10,139,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:41:10,firewall,CE-FW-01,FW-10443,log,medium,10.20.30.57,10.20.20.10,143,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:41:17,firewall,CE-FW-01,FW-10444,log,medium,10.20.30.57,10.20.20.10,443,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:41:24,firewall,CE-FW-01,FW-10445,log,medium,10.20.30.57,10.20.20.10,445,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:41:31,firewall,CE-FW-01,FW-10446,log,medium,10.20.30.57,10.20.20.10,993,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:41:38,firewall,CE-FW-01,FW-10447,log,medium,10.20.30.57,10.20.20.10,995,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:41:45,firewall,CE-FW-01,FW-10448,log,medium,10.20.30.57,10.20.20.10,1433,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:41:52,firewall,CE-FW-01,FW-10449,log,medium,10.20.30.57,10.20.20.10,1883,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:41:59,firewall,CE-FW-01,FW-10450,log,medium,10.20.30.57,10.20.20.10,3306,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:42:06,firewall,CE-FW-01,FW-10451,log,medium,10.20.30.57,10.20.20.10,3389,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:42:13,firewall,CE-FW-01,FW-10452,log,medium,10.20.30.57,10.20.20.10,5432,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:42:20,firewall,CE-FW-01,FW-10453,log,medium,10.20.30.57,10.20.20.10,5900,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:42:27,firewall,CE-FW-01,FW-10454,log,medium,10.20.30.57,10.20.20.10,8080,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:42:34,firewall,CE-FW-01,FW-10455,log,medium,10.20.30.57,10.20.20.10,8443,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:42:41,firewall,CE-FW-01,FW-10456,log,medium,10.20.30.57,10.20.20.10,8883,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:42:48,firewall,CE-FW-01,FW-10457,log,medium,10.20.30.57,10.20.20.15,21,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:42:55,firewall,CE-FW-01,FW-10458,log,medium,10.20.30.57,10.20.20.15,22,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:43:02,firewall,CE-FW-01,FW-10459,log,medium,10.20.30.57,10.20.20.15,23,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:43:09,firewall,CE-FW-01,FW-10460,log,medium,10.20.30.57,10.20.20.15,25,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:43:16,firewall,CE-FW-01,FW-10461,log,medium,10.20.30.57,10.20.20.15,53,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:43:23,firewall,CE-FW-01,FW-10462,log,medium,10.20.30.57,10.20.20.15,80,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:43:30,firewall,CE-FW-01,FW-10463,log,medium,10.20.30.57,10.20.20.15,110,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:43:37,firewall,CE-FW-01,FW-10464,log,medium,10.20.30.57,10.20.20.15,135,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:43:44,firewall,CE-FW-01,FW-10465,log,medium,10.20.30.57,10.20.20.15,139,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:43:51,firewall,CE-FW-01,FW-10466,log,medium,10.20.30.57,10.20.20.15,143,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:43:58,firewall,CE-FW-01,FW-10467,log,medium,10.20.30.57,10.20.20.15,443,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:44:05,firewall,CE-FW-01,FW-10468,log,medium,10.20.30.57,10.20.20.15,445,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:44:12,firewall,CE-FW-01,FW-10469,log,medium,10.20.30.57,10.20.20.15,993,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:44:19,firewall,CE-FW-01,FW-10470,log,medium,10.20.30.57,10.20.20.15,995,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:44:26,firewall,CE-FW-01,FW-10471,log,medium,10.20.30.57,10.20.20.15,1433,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:44:33,firewall,CE-FW-01,FW-10472,log,medium,10.20.30.57,10.20.20.15,1883,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:44:40,firewall,CE-FW-01,FW-10473,log,medium,10.20.30.57,10.20.20.15,3306,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:44:47,firewall,CE-FW-01,FW-10474,log,medium,10.20.30.57,10.20.20.15,3389,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:44:54,firewall,CE-FW-01,FW-10475,log,medium,10.20.30.57,10.20.20.15,5432,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:45:00,firewall,CE-FW-01,FW-10476,alert,high,10.20.30.57,10.20.20.15,,ALERT,IDS-1004 Port scan detected
+2026-10-14 21:45:01,firewall,CE-FW-01,FW-10477,log,medium,10.20.30.57,10.20.20.15,5900,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:45:08,firewall,CE-FW-01,FW-10478,log,medium,10.20.30.57,10.20.20.15,8080,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:45:15,firewall,CE-FW-01,FW-10479,log,medium,10.20.30.57,10.20.20.15,8443,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:45:22,firewall,CE-FW-01,FW-10480,log,medium,10.20.30.57,10.20.20.15,8883,BLOCK,Guest to internal blocked (GUEST-ISOLATE)
+2026-10-14 21:51:04,firewall,CE-FW-01,FW-10481,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-14 21:57:29,firewall,CE-FW-01,FW-10482,log,info,10.20.40.16,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-14 22:53:04,firewall,CE-FW-01,FW-10483,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-14 23:56:04,firewall,CE-FW-01,FW-10484,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-15 00:59:04,firewall,CE-FW-01,FW-10485,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-15 01:57:04,firewall,CE-FW-01,FW-10486,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-15 02:00:41,firewall,CE-FW-01,FW-10487,log,info,10.20.20.10,203.0.113.40,443,ALLOW,ChargeLink download from firmware vendor (SCHEDULE-UPDATE)
+2026-10-15 02:01:21,firewall,CE-FW-01,FW-10488,alert,high,10.20.20.10,203.0.113.40,443,ALERT,IDS-2201 Unusual large data transfer
+2026-10-15 02:06:07,firewall,CE-FW-01,FW-10489,log,info,10.20.40.16,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-15 02:56:04,firewall,CE-FW-01,FW-10490,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-15 03:55:04,firewall,CE-FW-01,FW-10491,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-15 04:55:04,firewall,CE-FW-01,FW-10492,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-15 05:53:04,firewall,CE-FW-01,FW-10493,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-15 06:53:04,firewall,CE-FW-01,FW-10494,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-15 07:53:04,firewall,CE-FW-01,FW-10495,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-15 08:00:57,firewall,CE-FW-01,FW-10496,log,info,10.20.10.21,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-15 08:15:38,firewall,CE-FW-01,FW-10497,log,info,10.20.10.23,142.250.66.78,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-15 08:18:36,firewall,CE-FW-01,FW-10498,log,info,10.20.10.23,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-15 08:53:04,firewall,CE-FW-01,FW-10499,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-15 09:05:12,firewall,CE-FW-01,FW-10500,log,info,10.20.10.21,142.250.66.78,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-15 09:33:34,firewall,CE-FW-01,FW-10501,log,info,10.20.10.21,142.250.66.78,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-15 09:56:04,firewall,CE-FW-01,FW-10502,log,info,10.20.10.23,185.220.101.47,4444,ALLOW,Outbound connection allowed (STAFF-OUT) client=CE-TECH-01
+2026-10-15 11:09:03,firewall,CE-FW-01,FW-10503,log,info,10.20.10.22,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-15 11:11:34,firewall,CE-FW-01,FW-10504,log,info,10.20.10.23,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-15 11:30:11,firewall,CE-FW-01,FW-10505,log,info,10.20.10.22,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-15 11:33:41,firewall,CE-FW-01,FW-10506,log,info,10.20.10.22,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-15 12:13:21,firewall,CE-FW-01,FW-10507,log,info,10.20.10.21,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-15 12:14:12,firewall,CE-FW-01,FW-10508,log,info,10.20.10.21,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-15 12:15:30,firewall,CE-FW-01,FW-10509,log,info,10.20.40.11,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-15 12:16:05,firewall,CE-FW-01,FW-10510,log,info,10.20.10.23,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-15 12:26:29,firewall,CE-FW-01,FW-10511,log,info,10.20.10.22,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-15 12:33:44,firewall,CE-FW-01,FW-10512,log,info,10.20.10.23,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-15 12:53:17,firewall,CE-FW-01,FW-10513,log,info,10.20.40.12,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-15 12:53:46,firewall,CE-FW-01,FW-10514,log,info,10.20.40.13,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-15 13:23:40,firewall,CE-FW-01,FW-10515,log,info,10.20.10.21,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-15 13:34:55,firewall,CE-FW-01,FW-10516,log,info,10.20.10.23,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-15 14:17:25,firewall,CE-FW-01,FW-10517,log,info,10.20.10.23,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-15 14:18:33,firewall,CE-FW-01,FW-10518,log,info,10.20.10.22,142.250.66.78,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-15 15:05:39,firewall,CE-FW-01,FW-10519,log,info,10.20.10.22,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-15 15:22:25,firewall,CE-FW-01,FW-10520,log,info,10.20.10.22,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-15 15:56:13,firewall,CE-FW-01,FW-10521,log,info,10.20.10.23,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-15 16:00:09,firewall,CE-FW-01,FW-10517,log,info,10.20.10.21,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-15 16:26:28,firewall,CE-FW-01,FW-10523,log,info,10.20.10.21,142.250.66.78,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-15 16:29:08,firewall,CE-FW-01,FW-10524,log,info,10.20.10.22,142.250.66.78,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-15 20:13:10,firewall,CE-FW-01,FW-10525,log,low,193.32.162.70,10.20.0.2,3389,BLOCK,Inbound connection blocked (BLOCK-LIST)
+2026-10-15 20:24:47,firewall,CE-FW-01,FW-10526,log,low,80.94.95.112,10.20.0.2,23,BLOCK,Inbound connection blocked (BLOCK-LIST)
+2026-10-15 22:11:10,firewall,CE-FW-01,FW-10527,log,info,10.20.40.20,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-15 22:24:52,firewall,CE-FW-01,FW-10528,log,info,10.20.40.18,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-16 01:10:23,firewall,CE-FW-01,FW-10529,log,info,10.20.40.20,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-16 02:01:27,firewall,CE-FW-01,FW-10530,log,info,10.20.20.10,203.0.113.40,443,ALLOW,ChargeLink download from firmware vendor (SCHEDULE-UPDATE)
+2026-10-16 02:02:07,firewall,CE-FW-01,FW-10531,alert,high,10.20.20.10,203.0.113.40,443,ALERT,IDS-2201 Unusual large data transfer
+2026-10-16 06:42:35,firewall,CE-FW-01,FW-10532,log,info,10.20.40.14,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-16 06:44:27,firewall,CE-FW-01,FW-10533,log,low,193.32.162.70,10.20.0.2,3389,BLOCK,Inbound connection blocked (BLOCK-LIST)
+2026-10-16 08:58:30,firewall,CE-FW-01,FW-10534,log,info,10.20.10.21,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-16 09:07:52,firewall,CE-FW-01,FW-10535,log,info,10.20.10.23,142.250.66.78,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-16 09:13:45,firewall,CE-FW-01,FW-10536,log,info,10.20.10.23,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-16 09:23:30,firewall,CE-FW-01,FW-10537,log,info,10.20.10.22,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-16 09:59:54,firewall,CE-FW-01,FW-10538,log,info,10.20.10.22,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-16 10:12:29,firewall,CE-FW-01,FW-10539,log,info,10.20.10.23,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-16 11:19:23,firewall,CE-FW-01,FW-10540,log,info,10.20.10.22,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-16 11:24:18,firewall,CE-FW-01,FW-10541,log,info,10.20.10.21,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-16 11:26:32,firewall,CE-FW-01,FW-10542,log,info,10.20.10.23,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-16 11:32:41,firewall,CE-FW-01,FW-10543,log,info,10.20.10.23,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-16 11:47:17,firewall,CE-FW-01,FW-10544,log,info,10.20.10.22,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-16 11:55:03,firewall,CE-FW-01,FW-10545,log,info,10.20.10.23,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-16 12:58:37,firewall,CE-FW-01,FW-10546,log,info,10.20.10.23,142.250.66.78,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-16 13:07:00,firewall,CE-FW-01,FW-10547,log,info,10.20.10.21,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-16 13:17:54,firewall,CE-FW-01,FW-10548,log,info,10.20.10.21,142.250.66.78,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-16 13:40:46,firewall,CE-FW-01,FW-10549,log,info,10.20.10.22,10.20.20.10,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-16 14:21:40,firewall,CE-FW-01,FW-10550,log,info,10.20.10.23,13.107.42.14,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-16 14:25:51,firewall,CE-FW-01,FW-10551,log,info,10.20.40.21,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-16 14:33:42,firewall,CE-FW-01,FW-10552,log,info,10.20.40.12,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-16 16:01:31,firewall,CE-FW-01,FW-10553,log,info,10.20.10.21,52.98.152.18,443,ALLOW,Web traffic allowed (STAFF-OUT)
+2026-10-16 18:01:57,firewall,CE-FW-01,FW-10554,log,info,10.20.40.18,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-16 19:30:57,firewall,CE-FW-01,FW-10555,log,info,10.20.40.15,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-16 22:06:02,firewall,CE-FW-01,FW-10556,log,low,80.94.95.112,10.20.0.2,3389,BLOCK,Inbound connection blocked (BLOCK-LIST)
+2026-10-17 00:21:55,firewall,CE-FW-01,FW-10557,log,info,10.20.40.12,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-17 02:04:39,firewall,CE-FW-01,FW-10558,log,info,10.20.20.10,203.0.113.40,443,ALLOW,ChargeLink download from firmware vendor (SCHEDULE-UPDATE)
+2026-10-17 02:05:19,firewall,CE-FW-01,FW-10559,alert,high,10.20.20.10,203.0.113.40,443,ALERT,IDS-2201 Unusual large data transfer
+2026-10-17 02:20:59,firewall,CE-FW-01,FW-10560,log,info,10.20.40.21,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-17 07:35:26,firewall,CE-FW-01,FW-10561,log,low,45.155.205.233,10.20.0.2,23,BLOCK,Inbound connection blocked (BLOCK-LIST)
+2026-10-17 10:56:02,firewall,CE-FW-01,FW-10562,log,info,10.20.40.13,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-17 12:09:56,firewall,CE-FW-01,FW-10563,log,info,10.20.40.14,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-17 12:33:04,firewall,CE-FW-01,FW-10564,log,low,45.155.205.233,10.20.0.2,23,BLOCK,Inbound connection blocked (BLOCK-LIST)
+2026-10-17 19:00:00,firewall,CE-FW-01,FW-10565,log,info,142.132.65.40,10.20.20.15,443,ALLOW,Web traffic allowed (BOOKING-IN)
+2026-10-17 19:00:30,firewall,CE-FW-01,FW-10566,log,info,214.149.192.168,10.20.20.15,443,ALLOW,Web traffic allowed (BOOKING-IN)
+2026-10-17 19:01:00,firewall,CE-FW-01,FW-10567,log,info,185.177.65.83,10.20.20.15,443,ALLOW,Web traffic allowed (BOOKING-IN)
+2026-10-17 19:01:00,firewall,CE-FW-01,FW-10568,alert,high,,10.20.20.15,443,ALERT,"IDS-3001 HTTP flood, possible DDoS (4,800 requests per minute)"
+2026-10-17 19:01:30,firewall,CE-FW-01,FW-10569,log,info,35.89.95.17,10.20.20.15,443,ALLOW,Web traffic allowed (BOOKING-IN)
+2026-10-17 19:02:00,firewall,CE-FW-01,FW-10570,log,info,143.12.78.25,10.20.20.15,443,ALLOW,Web traffic allowed (BOOKING-IN)
+2026-10-17 19:02:30,firewall,CE-FW-01,FW-10571,log,info,32.154.101.29,10.20.20.15,443,ALLOW,Web traffic allowed (BOOKING-IN)
+2026-10-17 19:03:00,firewall,CE-FW-01,FW-10572,log,info,142.197.132.192,10.20.20.15,443,ALLOW,Web traffic allowed (BOOKING-IN)
+2026-10-17 19:03:30,firewall,CE-FW-01,FW-10573,log,info,159.35.38.152,10.20.20.15,443,ALLOW,Web traffic allowed (BOOKING-IN)
+2026-10-17 19:04:00,firewall,CE-FW-01,FW-10574,log,info,200.123.79.183,10.20.20.15,443,ALLOW,Web traffic allowed (BOOKING-IN)
+2026-10-17 19:04:30,firewall,CE-FW-01,FW-10575,log,info,137.97.4.178,10.20.20.15,443,ALLOW,Web traffic allowed (BOOKING-IN)
+2026-10-17 19:05:00,firewall,CE-FW-01,FW-10576,log,info,156.25.71.222,10.20.20.15,443,ALLOW,Web traffic allowed (BOOKING-IN)
+2026-10-17 19:05:30,firewall,CE-FW-01,FW-10577,log,info,171.211.155.205,10.20.20.15,443,ALLOW,Web traffic allowed (BOOKING-IN)
+2026-10-17 19:06:00,firewall,CE-FW-01,FW-10578,log,info,119.248.119.43,10.20.20.15,443,ALLOW,Web traffic allowed (BOOKING-IN)
+2026-10-17 19:06:30,firewall,CE-FW-01,FW-10579,log,info,72.232.62.19,10.20.20.15,443,ALLOW,Web traffic allowed (BOOKING-IN)
+2026-10-17 19:07:00,firewall,CE-FW-01,FW-10580,log,info,51.156.188.157,10.20.20.15,443,ALLOW,Web traffic allowed (BOOKING-IN)
+2026-10-17 19:07:30,firewall,CE-FW-01,FW-10581,log,info,90.11.239.61,10.20.20.15,443,ALLOW,Web traffic allowed (BOOKING-IN)
+2026-10-17 19:08:00,firewall,CE-FW-01,FW-10582,log,info,92.38.60.219,10.20.20.15,443,ALLOW,Web traffic allowed (BOOKING-IN)
+2026-10-17 19:08:30,firewall,CE-FW-01,FW-10583,log,info,181.178.83.153,10.20.20.15,443,ALLOW,Web traffic allowed (BOOKING-IN)
+2026-10-17 19:09:00,firewall,CE-FW-01,FW-10584,log,info,196.115.209.168,10.20.20.15,443,ALLOW,Web traffic allowed (BOOKING-IN)
+2026-10-17 19:09:30,firewall,CE-FW-01,FW-10585,log,info,44.102.156.107,10.20.20.15,443,ALLOW,Web traffic allowed (BOOKING-IN)
+2026-10-17 19:10:00,firewall,CE-FW-01,FW-10586,log,info,188.6.80.214,10.20.20.15,443,ALLOW,Web traffic allowed (BOOKING-IN)
+2026-10-17 19:10:30,firewall,CE-FW-01,FW-10587,log,info,203.67.212.114,10.20.20.15,443,ALLOW,Web traffic allowed (BOOKING-IN)
+2026-10-17 19:11:00,firewall,CE-FW-01,FW-10588,log,info,129.138.81.79,10.20.20.15,443,ALLOW,Web traffic allowed (BOOKING-IN)
+2026-10-17 19:11:30,firewall,CE-FW-01,FW-10589,log,info,168.182.210.108,10.20.20.15,443,ALLOW,Web traffic allowed (BOOKING-IN)
+2026-10-17 19:34:18,firewall,CE-FW-01,FW-10590,log,info,10.20.40.15,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-17 20:55:13,firewall,CE-FW-01,FW-10591,log,low,80.94.95.112,10.20.0.2,22,BLOCK,Inbound connection blocked (BLOCK-LIST)
+2026-10-17 22:14:19,firewall,CE-FW-01,FW-10592,log,info,10.20.40.17,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-17 23:37:34,firewall,CE-FW-01,FW-10593,log,low,80.94.95.112,10.20.0.2,22,BLOCK,Inbound connection blocked (BLOCK-LIST)
+2026-10-18 02:03:52,firewall,CE-FW-01,FW-10594,log,info,10.20.20.10,203.0.113.40,443,ALLOW,ChargeLink download from firmware vendor (SCHEDULE-UPDATE)
+2026-10-18 02:04:32,firewall,CE-FW-01,FW-10595,alert,high,10.20.20.10,203.0.113.40,443,ALERT,IDS-2201 Unusual large data transfer
+2026-10-18 03:53:56,firewall,CE-FW-01,FW-10596,log,info,10.20.40.14,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-18 05:59:56,firewall,CE-FW-01,FW-10597,log,info,10.20.40.11,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-18 07:36:50,firewall,CE-FW-01,FW-10598,log,low,45.155.205.233,10.20.0.2,23,BLOCK,Inbound connection blocked (BLOCK-LIST)
+2026-10-18 07:59:18,firewall,CE-FW-01,FW-10599,log,low,45.155.205.233,10.20.0.2,22,BLOCK,Inbound connection blocked (BLOCK-LIST)
+2026-10-18 18:02:23,firewall,CE-FW-01,FW-10600,log,info,10.20.40.15,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-18 18:21:33,firewall,CE-FW-01,FW-10601,log,info,10.20.40.22,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-18 20:56:50,firewall,CE-FW-01,FW-10602,log,info,10.20.40.19,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)
+2026-10-18 23:09:13,firewall,CE-FW-01,FW-10603,log,info,10.20.40.16,10.20.20.10,8883,ALLOW,Charger gateway check-in to ChargeLink (GATEWAY-IN)

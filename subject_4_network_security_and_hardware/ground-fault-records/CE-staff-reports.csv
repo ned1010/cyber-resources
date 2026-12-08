@@ -1,0 +1,5 @@
+time,log_source,device,event_id,type,severity,src_ip,dst_ip,dst_port,action,message
+2026-10-14 22:10:00,staff,,STAFF-1,report,,,,,,"Priya Nair (showroom): After the evening product launch, one visitor stayed in the showroom on a laptop for about half an hour. He asked for the guest Wi-Fi password and I gave it to him."
+2026-10-15 08:30:00,staff,,STAFF-2,report,,,,,,Jordan Lee (field technician): Since Wednesday my work laptop has been really slow and keeps showing pop-ups. I installed a charger setup tool from a link a customer emailed me last week.
+2026-10-16 11:40:00,staff,,STAFF-3,report,,,,,,Jordan Lee (field technician): Updated the charger gateway at the Riverside car park (gateway 07). The update tool showed a yellow warning about the signature but let me press Install anyway.
+2026-10-17 19:20:00,staff,,STAFF-4,report,,,,,,Sam Ortiz (customer support): About 7:00 pm customers started ringing to say the booking app would not load. It came back by about 7:15 pm.

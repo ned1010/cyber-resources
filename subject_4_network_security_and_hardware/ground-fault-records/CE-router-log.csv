@@ -1,0 +1,56 @@
+time,log_source,device,event_id,type,severity,src_ip,dst_ip,dst_port,action,message
+2026-10-11 21:28:00,router,CE-RTR-01,RTR-20100,log,info,10.20.10.23,,,,DHCP lease renewed for CE-TECH-03 (10.20.10.23)
+2026-10-11 21:29:00,router,CE-RTR-01,RTR-20101,log,info,10.20.10.22,,,,DHCP lease renewed for CE-ADMIN-02 (10.20.10.22)
+2026-10-11 21:49:00,router,CE-RTR-01,RTR-20102,log,info,10.20.10.21,,,,DHCP lease renewed for CE-OPS-01 (10.20.10.21)
+2026-10-12 00:15:19,router,CE-RTR-01,RTR-20103,log,info,10.20.30.76,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-12 01:22:14,router,CE-RTR-01,RTR-20104,log,info,10.20.30.96,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-12 02:00:00,router,CE-RTR-01,RTR-20105,log,info,,,,,WAN link utilisation 18% (5 minute average)
+2026-10-12 06:25:31,router,CE-RTR-01,RTR-20106,log,info,10.20.30.96,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-12 15:02:00,router,CE-RTR-01,RTR-20107,log,medium,10.20.0.2,,,,Link to CE-FW-01 lost
+2026-10-12 17:29:00,router,CE-RTR-01,RTR-20108,log,info,10.20.0.2,,,,Link to CE-FW-01 restored
+2026-10-12 21:33:00,router,CE-RTR-01,RTR-20109,log,info,10.20.10.23,,,,DHCP lease renewed for CE-TECH-03 (10.20.10.23)
+2026-10-12 21:45:00,router,CE-RTR-01,RTR-20110,log,info,10.20.10.21,,,,DHCP lease renewed for CE-OPS-01 (10.20.10.21)
+2026-10-12 21:56:00,router,CE-RTR-01,RTR-20111,log,info,10.20.10.22,,,,DHCP lease renewed for CE-ADMIN-02 (10.20.10.22)
+2026-10-12 23:44:03,router,CE-RTR-01,RTR-20112,log,info,10.20.30.73,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-13 01:15:51,router,CE-RTR-01,RTR-20113,log,info,10.20.30.87,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-13 02:00:00,router,CE-RTR-01,RTR-20114,log,info,,,,,WAN link utilisation 18% (5 minute average)
+2026-10-13 08:00:43,router,CE-RTR-01,RTR-20115,log,info,10.20.30.66,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-13 08:13:44,router,CE-RTR-01,RTR-20116,log,info,10.20.30.93,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-13 21:28:00,router,CE-RTR-01,RTR-20117,log,info,10.20.10.22,,,,DHCP lease renewed for CE-ADMIN-02 (10.20.10.22)
+2026-10-13 21:32:00,router,CE-RTR-01,RTR-20118,log,info,10.20.10.23,,,,DHCP lease renewed for CE-TECH-03 (10.20.10.23)
+2026-10-13 21:34:00,router,CE-RTR-01,RTR-20119,log,info,10.20.10.21,,,,DHCP lease renewed for CE-OPS-01 (10.20.10.21)
+2026-10-14 01:04:16,router,CE-RTR-01,RTR-20120,log,info,10.20.30.94,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-14 02:00:00,router,CE-RTR-01,RTR-20121,log,info,,,,,WAN link utilisation 18% (5 minute average)
+2026-10-14 02:04:47,router,CE-RTR-01,RTR-20122,log,info,10.20.30.111,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-14 04:37:53,router,CE-RTR-01,RTR-20123,log,info,10.20.30.100,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-14 05:39:43,router,CE-RTR-01,RTR-20124,log,info,10.20.30.67,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-14 08:05:12,router,CE-RTR-01,RTR-20125,log,info,10.20.30.61,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-14 09:43:51,router,CE-RTR-01,RTR-20126,log,info,10.20.30.90,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-14 11:38:00,router,CE-RTR-01,RTR-20127,log,info,10.20.30.57,,,,"Guest Wi-Fi device joined (DHCP lease, showroom) hostname=kali"
+2026-10-14 21:30:00,router,CE-RTR-01,RTR-20128,log,info,10.20.10.23,,,,DHCP lease renewed for CE-TECH-03 (10.20.10.23)
+2026-10-14 21:54:00,router,CE-RTR-01,RTR-20129,log,info,10.20.10.22,,,,DHCP lease renewed for CE-ADMIN-02 (10.20.10.22)
+2026-10-14 21:56:00,router,CE-RTR-01,RTR-20130,log,info,10.20.10.21,,,,DHCP lease renewed for CE-OPS-01 (10.20.10.21)
+2026-10-15 00:40:42,router,CE-RTR-01,RTR-20131,log,info,10.20.30.62,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-15 02:00:00,router,CE-RTR-01,RTR-20132,log,info,,,,,WAN link utilisation 18% (5 minute average)
+2026-10-15 03:04:47,router,CE-RTR-01,RTR-20133,log,info,10.20.30.62,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-15 03:30:18,router,CE-RTR-01,RTR-20134,log,info,10.20.30.95,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-15 21:32:00,router,CE-RTR-01,RTR-20135,log,info,10.20.10.21,,,,DHCP lease renewed for CE-OPS-01 (10.20.10.21)
+2026-10-15 21:34:00,router,CE-RTR-01,RTR-20136,log,info,10.20.10.22,,,,DHCP lease renewed for CE-ADMIN-02 (10.20.10.22)
+2026-10-15 21:53:00,router,CE-RTR-01,RTR-20137,log,info,10.20.10.23,,,,DHCP lease renewed for CE-TECH-03 (10.20.10.23)
+2026-10-16 02:00:00,router,CE-RTR-01,RTR-20138,log,info,,,,,WAN link utilisation 18% (5 minute average)
+2026-10-16 04:17:42,router,CE-RTR-01,RTR-20139,log,info,10.20.30.88,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-16 06:07:44,router,CE-RTR-01,RTR-20140,log,info,10.20.30.104,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-16 09:05:38,router,CE-RTR-01,RTR-20141,log,info,10.20.30.118,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-17 02:00:00,router,CE-RTR-01,RTR-20142,log,info,,,,,WAN link utilisation 18% (5 minute average)
+2026-10-17 03:24:20,router,CE-RTR-01,RTR-20143,log,info,10.20.30.78,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-17 03:52:40,router,CE-RTR-01,RTR-20144,log,info,10.20.30.97,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-17 06:00:16,router,CE-RTR-01,RTR-20145,log,info,10.20.30.120,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-17 09:02:00,router,CE-RTR-01,RTR-20146,log,high,,,,,WAN link utilisation 98% (5 minute average)
+2026-10-17 09:14:00,router,CE-RTR-01,RTR-20147,log,info,,,,,WAN link utilisation 22% (5 minute average)
+2026-10-18 01:16:40,router,CE-RTR-01,RTR-20148,log,info,10.20.30.78,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-18 02:00:00,router,CE-RTR-01,RTR-20149,log,info,,,,,WAN link utilisation 18% (5 minute average)
+2026-10-18 03:12:29,router,CE-RTR-01,RTR-20150,log,info,10.20.30.67,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-18 03:52:19,router,CE-RTR-01,RTR-20151,log,info,10.20.30.112,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-18 06:01:05,router,CE-RTR-01,RTR-20152,log,info,10.20.30.74,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-18 09:25:50,router,CE-RTR-01,RTR-20153,log,info,10.20.30.101,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"
+2026-10-18 09:31:59,router,CE-RTR-01,RTR-20154,log,info,10.20.30.104,,,,"Guest Wi-Fi device joined (DHCP lease, showroom)"

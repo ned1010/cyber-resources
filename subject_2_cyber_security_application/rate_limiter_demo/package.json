@@ -1,0 +1,17 @@
+{
+  "name": "rate-limiter-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Animated awareness demo: a server WITHOUT a rate limiter (DDoS) vs WITH a configurable rate limiter. Next.js frontend + one Express API.",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix web install",
+    "dev": "concurrently -k -n api,web -c green,cyan \"npm --prefix server start\" \"npm --prefix web run dev\"",
+    "build": "npm --prefix web run build",
+    "cf:dev": "npm run build && wrangler dev",
+    "cf:deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "wrangler": "^4"
+  }
+}

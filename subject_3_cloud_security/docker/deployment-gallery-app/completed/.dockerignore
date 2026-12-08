@@ -1,0 +1,18 @@
+# Keep the build context small and never bake these into the image.
+node_modules
+.next
+out
+
+# secrets must not enter the image — they come from `docker run --env` / IAM role
+.env
+.env*.local
+
+# unused in the S3 version
+uploads
+
+# vcs / misc
+.git
+.gitignore
+.DS_Store
+*.log
+README.md

@@ -1,0 +1,16 @@
+{
+  "name": "gallery-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simple image gallery: upload images and view them in an auto-rotating slideshow. Stores files on the local filesystem.",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000"
+  },
+  "dependencies": {
+    "next": "^15.1.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

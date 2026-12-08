@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EQC Institute of Technology — Contact Us</title>
+
+    <!-- ======================================================================
+         SECURITY-AWARENESS DEMONSTRATION  ·  "NO PROTECTION" FORM
+         This contact form has deliberately NO validation and NO anti-bot
+         check. Every field accepts anything (or nothing), and "Send Message"
+         always succeeds. A live counter + log shows that you can fire off
+         unlimited junk submissions with zero friction — exactly what a spam
+         bot would do. Compare this with the protected "Apply Now" form in
+         input-validation.html which adds validation + a Cloudflare Turnstile
+         "are you a robot" check.
+         For education / awareness training only. Nothing is sent anywhere.
+    ======================================================================= -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        /* ===== EQC design tokens (shared with the other demos) ===== */
+        --base-color-brand--color: #00e3c0;
+        --base-color-neutral--black: black;
+        --base-color-neutral--white: white;
+        --base-color-neutral--neutral-lightest: #eee;
+        --base-color-neutral--neutral-light: #d8d8d8;
+        --base-color-system--success-green: #146b50;
+        --base-color-system--success-green-light: #e4f3ed;
+        --base-color-system--error-red: #c0392b;
+        --base-color-system--error-red-light: #fdecea;
+
+        --cta: var(--base-color-system--success-green);
+        --grey: #d8d8d8;
+        --newone: #146b50;
+
+        --navy: var(--base-color-neutral--black);
+        --brand: var(--base-color-brand--color);
+        --blue: var(--cta);
+        --blue-bright: #1c8a67;
+        --blue-dark: #0e4d39;
+        --ink: #2b2b2b;
+        --muted: #6b6b6b;
+        --line: var(--grey);
+        --surface: #f1f1f1;
+        --white: #ffffff;
+        --warn: var(--base-color-system--error-red);
+        --warn-bg: var(--base-color-system--error-red-light);
+        --radius: 10px;
+        --shadow: 0 18px 50px rgba(0, 0, 0, 0.12);
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        color: var(--ink);
+        background: var(--surface);
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      h1, h2, h3, .logo-text { font-family: "Poppins", "Inter", sans-serif; line-height: 1.2; margin: 0; }
+      a { color: inherit; text-decoration: none; }
+      .container { width: min(1140px, 92%); margin: 0 auto; }
+      .page-main { flex: 1 0 auto; display: flex; flex-direction: column; }
+      .page-main > .container { flex: 1; display: flex; align-items: flex-start; justify-content: center; padding: 40px 0; }
+
+      /* ---------- Top utility bar ---------- */
+      .utility-bar { background: var(--navy); color: #cfd3d2; font-size: 0.82rem; }
+      .utility-bar .container { display: flex; justify-content: flex-end; gap: 22px; align-items: center; height: 40px; flex-wrap: wrap; }
+      .utility-bar a:hover { color: #fff; }
+      .utility-bar .student-login { background: var(--blue); padding: 4px 14px; border-radius: 999px; color: #fff; font-weight: 600; }
+      .utility-bar .student-login:hover { background: var(--blue-bright); }
+
+      /* ---------- Main header / nav ---------- */
+      header.main-nav { background: var(--white); border-bottom: 1px solid var(--line); }
+      .main-nav .container { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
+      .logo { display: flex; align-items: center; gap: 12px; }
+      .logo-mark {
+        width: 46px; height: 46px; border-radius: 9px;
+        background: linear-gradient(135deg, var(--brand) 0%, var(--newone) 100%);
+        color: #fff; display: grid; place-items: center;
+        font-family: "Poppins", sans-serif; font-weight: 800; font-size: 1.15rem; letter-spacing: 0.5px;
+      }
+      .logo-text { font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+      .logo-text span { display: block; font-size: 0.68rem; letter-spacing: 2.4px; font-weight: 600; color: var(--muted); font-family: "Inter", sans-serif; }
+
+      nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; align-items: center; }
+      nav a { font-size: 0.93rem; font-weight: 500; color: var(--ink); }
+      nav a:hover { color: var(--blue); }
+      .btn-apply { background: var(--brand); color: var(--base-color-neutral--black); padding: 10px 22px; border-radius: 6px; font-weight: 600; font-size: 0.9rem; }
+      .btn-apply:hover { background: #00c2a4; }
+
+      /* ---------- Page banner ---------- */
+      .banner { background: linear-gradient(120deg, var(--navy) 0%, var(--newone) 100%); color: #fff; padding: 46px 0 54px; }
+      .banner h1 { color: #fff; font-family: "Playfair Display", serif; font-size: 2.625rem; line-height: 1.38; font-weight: 400; }
+      .banner p { color: #d2e7e0; max-width: 640px; margin: 12px 0 0; }
+
+      /* ---------- Layout ---------- */
+      .layout { width: 100%; max-width: 640px; margin: 0 auto; }
+
+      .card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 32px; }
+      .card h2 { font-size: 1.35rem; color: var(--navy); }
+      .card .lead { color: var(--muted); margin: 8px 0 26px; font-size: 0.96rem; }
+
+      .field { margin-bottom: 20px; }
+      .field label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 7px; }
+      .field input, .field select, .field textarea {
+        width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 7px;
+        font-size: 0.96rem; font-family: inherit; color: var(--ink); background: #fff;
+        transition: border-color 0.15s, box-shadow 0.15s;
+      }
+      .field textarea { resize: vertical; min-height: 110px; }
+      .field input:focus, .field select:focus, .field textarea:focus {
+        outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0, 227, 192, 0.3);
+      }
+      .field .hint { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+
+      .btn-send {
+        width: 100%; background: var(--blue); color: #fff; border: none; padding: 15px;
+        font-size: 1.02rem; font-weight: 700; font-family: "Poppins", sans-serif;
+        border-radius: 7px; cursor: pointer; transition: background 0.15s, transform 0.05s; margin-top: 6px;
+      }
+      .btn-send:hover { background: var(--blue-bright); }
+      .btn-send:active { transform: translateY(1px); }
+      .secure-note { display: flex; align-items: center; gap: 8px; justify-content: center; font-size: 0.8rem; color: var(--muted); margin-top: 16px; }
+
+      /* ---------- "No protection" awareness panel ---------- */
+      .danger-panel { margin-top: 22px; background: var(--warn-bg); border: 1px solid var(--warn); border-left: 4px solid var(--warn); border-radius: 8px; padding: 16px 18px; }
+      .danger-panel h3 { color: var(--warn); font-size: 1rem; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+      .danger-panel p { font-size: 0.88rem; margin: 0 0 10px; }
+      .danger-panel ul { margin: 0; padding-left: 20px; font-size: 0.86rem; color: var(--ink); }
+      .danger-panel li { margin-bottom: 4px; }
+      .danger-panel .compare { display: inline-block; margin-top: 12px; font-weight: 600; color: var(--blue-dark); text-decoration: underline; }
+
+      /* ---------- Submission counter + log ---------- */
+      .submit-tracker { margin-top: 18px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+      .submit-tracker .count-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+      .submit-tracker .count-num { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 2rem; color: var(--warn); line-height: 1; }
+      .submit-tracker .count-label { font-size: 0.9rem; color: var(--muted); }
+      .submit-tracker .spam-btn { background: none; border: 1px dashed var(--warn); color: var(--warn); border-radius: 6px; padding: 6px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer; margin-left: auto; }
+      .submit-tracker .spam-btn:hover { background: var(--warn-bg); }
+      .submit-log { list-style: none; margin: 0; padding: 0; max-height: 200px; overflow-y: auto; font-size: 0.82rem; }
+      .submit-log li { padding: 7px 10px; border-bottom: 1px solid var(--line); display: flex; gap: 10px; }
+      .submit-log li:last-child { border-bottom: none; }
+      .submit-log .ts { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .submit-log .who { font-weight: 600; color: var(--navy); }
+      .submit-log .empty { color: var(--muted); font-style: italic; }
+      .submit-log .tag-empty { color: var(--warn); font-style: italic; }
+
+      /* ---------- Footer ---------- */
+      footer { background: var(--newone); color: #cfe3db; padding: 44px 0 28px; font-size: 0.88rem; }
+      footer .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; margin-bottom: 30px; }
+      @media (max-width: 760px) { footer .cols { grid-template-columns: 1fr; gap: 22px; } }
+      footer h4 { color: #fff; font-family: "Poppins", sans-serif; font-size: 0.95rem; margin: 0 0 12px; }
+      footer a:hover { color: #fff; }
+      footer ul { list-style: none; padding: 0; margin: 0; }
+      footer li { margin-bottom: 8px; }
+      .footer-creds { font-size: 0.8rem; color: #a7c6bb; margin-top: 8px; }
+      .footer-bottom { border-top: 1px solid rgba(255,255,255,0.18); padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: #a7c6bb; }
+
+      /* ---------- Toast ---------- */
+      .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px); background: var(--navy); color: #fff; padding: 12px 22px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; box-shadow: 0 12px 30px rgba(0,0,0,0.35); opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 2000; }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    </style>
+  </head>
+
+  <body>
+    <!-- ================= TOP UTILITY BAR ================= -->
+    <div class="utility-bar">
+      <div class="container">
+        <a href="tel:1800338883">📞 1800 338 883</a>
+        <a href="mailto:hello@equinimcollege.com">hello@equinimcollege.com</a>
+        <a class="student-login" href="#">Student Login</a>
+      </div>
+    </div>
+
+    <!-- ================= MAIN NAVIGATION ================= -->
+    <header class="main-nav">
+      <div class="container">
+        <a class="logo" href="/">
+          <div class="logo-mark">EQC</div>
+          <div class="logo-text">
+            EQC Institute
+            <span>OF TECHNOLOGY</span>
+          </div>
+        </a>
+        <nav>
+          <ul>
+            <li><a href="#">Courses</a></li>
+            <li><a href="#">Campus Locations</a></li>
+            <li><a href="#">University Pathways</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+            <!-- Apply Now points to the PROTECTED form demo -->
+            <li><a class="btn-apply" href="input-validation.html">Apply Now</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <!-- ================= PAGE BANNER ================= -->
+      <section class="banner">
+        <div class="container">
+          <h1>Contact Us</h1>
+          <p>
+            Have a question about a course, campus or pathway? Send us a message
+            and our team will get back to you. (Awareness demo — this form has
+            <strong>no validation and no spam protection</strong> on purpose.)
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= MAIN LAYOUT ================= -->
+      <div class="container">
+        <div class="layout">
+          <!-- Contact form card -->
+          <div class="card">
+            <h2>Send us a message</h2>
+            <p class="lead">Fill in the form below — or don't. Either way it will "send".</p>
+
+            <!-- novalidate + plain text types = the browser does ZERO checking -->
+            <form id="contactForm" novalidate autocomplete="off">
+              <div class="field">
+                <label for="name">Full Name</label>
+                <input id="name" name="name" type="text" placeholder="e.g. Jordan Taylor" />
+              </div>
+
+              <div class="field">
+                <label for="email">Email Address</label>
+                <!-- deliberately type="text" so even "not-an-email" is accepted -->
+                <input id="email" name="email" type="text" placeholder="you@example.com" />
+                <!-- <div class="hint">No format check — try "hello", a blank, anything.</div> -->
+              </div>
+
+              <div class="field">
+                <label for="phone">Phone Number</label>
+                <input id="phone" name="phone" type="text" placeholder="04xx xxx xxx" />
+              </div>
+
+              <div class="field">
+                <label for="company">Company / Subject</label>
+                <input id="company" name="company" type="text" placeholder="What's this about?" />
+              </div>
+
+              <div class="field">
+                <label for="message">Message / Description</label>
+                <textarea id="message" name="message" placeholder="Type your message here…"></textarea>
+              </div>
+
+              <button type="submit" class="btn-send">Send Message</button>
+              <div class="secure-note">No checks, no limits — submit as many times as you like.</div>
+            </form>
+          </div>
+
+          <!-- ===== Awareness panel: why this is dangerous ===== -->
+          <!-- <div class="danger-panel">
+            <h3>⚠ Why this form is a problem</h3>
+            <p>
+              Because nothing is validated and there's no "are you a robot" check,
+              anyone — or an automated script — can submit this form endlessly with
+              empty or fake data. That's exactly how contact-form spam, fake leads
+              and abuse happen. What's missing here:
+            </p>
+            <ul>
+              <li>No required fields — empty submissions go through</li>
+              <li>No email/phone format checks — garbage is accepted</li>
+              <li>No rate limiting — submit hundreds per minute</li>
+              <li>No CAPTCHA / bot challenge — scripts breeze through</li>
+            </ul>
+            <a class="compare" href="input-validation.html">→ See the protected version (validation + Turnstile)</a>
+          </div> -->
+
+          <!-- ===== Live submission tracker ===== -->
+          <div class="submit-tracker">
+            <div class="count-row">
+              <span class="count-num" id="countNum">0</span>
+              <span class="count-label">submissions accepted this session</span>
+              <button type="button" class="spam-btn" id="spamBtn">Simulate 10 bot submissions</button>
+            </div>
+            <ul class="submit-log" id="submitLog">
+              <li class="empty">No submissions yet — hit "Send Message" (even empty) to see them pile up.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+      <div class="container">
+        <div class="cols">
+          <div>
+            <h4>EQC Institute of Technology</h4>
+            <p>Equinim College Pty Ltd, trading as EQC Institute of Technology. Launch your future in technology with real-world training and university pathways.</p>
+            <p class="footer-creds">RTO no. 45758 &nbsp;|&nbsp; CRICOS: 03952E</p>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="#">Courses</a></li>
+              <li><a href="#">Campus Locations</a></li>
+              <li><a href="#">University Pathways</a></li>
+              <li><a href="#">Hall of Fame</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="tel:1800338883">1800 338 883</a></li>
+              <li><a href="mailto:hello@equinimcollege.com">hello@equinimcollege.com</a></li>
+              <li><a href="#">Student Login</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 EQC Institute of Technology. Awareness demonstration — not a real contact page.</span>
+          <span><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms &amp; Conditions</a></span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast">Message sent! ✓</div>
+
+    <script>
+      // Demo lockdown: real nav/footer links are inert; only the Apply Now link
+      // (which leads to the protected demo) and our buttons stay live.
+      document.querySelectorAll("a").forEach((link) => {
+        if (!link.classList.contains("btn-apply") && !link.classList.contains("compare")) {
+          link.addEventListener("click", (e) => e.preventDefault());
+        }
+      });
+
+      const form = document.getElementById("contactForm");
+      const countNum = document.getElementById("countNum");
+      const log = document.getElementById("submitLog");
+      const toast = document.getElementById("toast");
+
+      let count = 0;
+      let toastTimer = null;
+
+      function now() {
+        return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      }
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 1600);
+      }
+
+      // Record one "accepted" submission — note we NEVER check the values.
+      function recordSubmission(name, source) {
+        count += 1;
+        countNum.textContent = count;
+
+        // remove the placeholder row on first real entry
+        const placeholder = log.querySelector(".empty");
+        if (placeholder) placeholder.remove();
+
+        const li = document.createElement("li");
+        const labelName = name && name.trim() !== ""
+          ? `<span class="who">${name.replace(/</g, "&lt;")}</span>`
+          : `<span class="tag-empty">(empty submission)</span>`;
+        li.innerHTML = `<span class="ts">${now()}</span> ${labelName} <span style="color:var(--muted)">— accepted via ${source}</span>`;
+        log.prepend(li);
+      }
+
+      // Real form submit: always succeeds, no matter what (or nothing) was typed.
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const name = document.getElementById("name").value;
+        recordSubmission(name, "form");
+        showToast("Message sent! ✓  (no validation ran)");
+      });
+
+      // "Simulate 10 bot submissions" — fire ten instant junk submissions,
+      // exactly as a script hitting an unprotected endpoint would.
+      document.getElementById("spamBtn").addEventListener("click", function () {
+        for (let i = 0; i < 10; i++) recordSubmission("", "bot script");
+        showToast("10 bot submissions accepted in an instant 🤖");
+      });
+    </script>
+  </body>
+</html>
+<!-- "No protection" awareness demo · companion to input-validation.html (protected form) -->

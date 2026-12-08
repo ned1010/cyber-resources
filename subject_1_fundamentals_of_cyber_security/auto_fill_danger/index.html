@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EQC Institute of Technology — Confirm Your Enrolment Details</title>
+
+    <!-- ======================================================================
+         SECURITY-AWARENESS DEMONSTRATION
+         This page recreates the classic browser-autofill phishing trap in an
+         EQC-styled enrolment form. The visible form only asks for a Name and
+         Email, but a set of off-screen fields silently collect everything your
+         browser is willing to autofill (phone, address, even card details).
+         Clicking "Confirm Details" reveals exactly what was captured.
+         Inspired by Viljami Kuosmanen — github.com/anttiviljami/browser-autofill-phishing
+         For education / awareness training only.
+    ======================================================================= -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        /* ===== EQC design tokens ===== */
+        --base-color-brand--color: #00e3c0;
+        --base-color-brand--white: white;
+        --base-color-neutral--black: black;
+        --base-color-neutral--white: white;
+        --base-color-neutral--neutral-lightest: #eee;
+        --base-color-neutral--neutral-light: #d8d8d8;
+        --base-color-system--success-green: #146b50;
+        --base-color-system--success-green-light: #e4f3ed;
+        --base-color-system--error-red: #c0392b;
+        --base-color-system--error-red-light: #fdecea;
+        --relume-library-lite--rl-black: black;
+
+        --cta: var(--base-color-system--success-green);
+        --grey: #d8d8d8;
+        --transparent: #fff9f800;
+        --black-archive: black; /* original export token name was malformed */
+        --background-color--background-secondary: var(--base-color-neutral--neutral-lightest);
+        --newone: #146b50;
+        --background-color--background-alternate: var(--base-color-neutral--black);
+        --link-color--link-alternate: var(--base-color-neutral--white);
+        --link-color--link-primary: var(--base-color-neutral--black);
+        --background-color--background-tertiary: var(--base-color-neutral--neutral-light);
+        --text-color--text-secondary: var(--base-color-neutral--black);
+        --background-color--background-success: var(--base-color-system--success-green-light);
+        --text-color--text-success: var(--base-color-system--success-green);
+        --background-color--background-error: var(--base-color-system--error-red-light);
+        --text-color--text-error: var(--base-color-system--error-red);
+        --dark-grey: #2b2b2b;
+
+        /* ===== semantic aliases used by this page, mapped onto EQC tokens ===== */
+        --navy: var(--base-color-neutral--black);
+        --navy-deep: var(--base-color-neutral--black);
+        --brand: var(--base-color-brand--color);   /* mint */
+        --blue: var(--cta);                          /* CTA / success green */
+        --blue-bright: #1c8a67;                      /* lighter green for hover */
+        --blue-dark: #0e4d39;
+        --ink: var(--dark-grey);
+        --muted: #6b6b6b;
+        --line: var(--grey);
+        --surface: #f1f1f1;
+        --white: #ffffff;
+        --warn: var(--base-color-system--error-red);
+        --warn-bg: var(--base-color-system--error-red-light);
+        --radius: 10px;
+        --shadow: 0 18px 50px rgba(0, 0, 0, 0.12);
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        color: var(--ink);
+        background: var(--surface);
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      h1, h2, h3, .logo-text {
+        font-family: "Poppins", "Inter", sans-serif;
+        line-height: 1.2;
+        margin: 0;
+      }
+
+      a { color: inherit; text-decoration: none; }
+      .container { width: min(1140px, 92%); margin: 0 auto; }
+      .page-main { flex: 1 0 auto; display: flex; flex-direction: column; }   /* grows so the footer is pinned to the bottom */
+      /* center the form in the space between the banner and the footer */
+      .page-main > .container { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 0; }
+
+      /* ---------- Top utility bar ---------- */
+      .utility-bar {
+        background: var(--navy-deep);
+        color: #cfd3d2;
+        font-size: 0.82rem;
+      }
+      .utility-bar .container {
+        display: flex;
+        justify-content: flex-end;
+        gap: 22px;
+        align-items: center;
+        height: 40px;
+        flex-wrap: wrap;
+      }
+      .utility-bar a:hover { color: #fff; }
+      .utility-bar .student-login {
+        background: var(--blue);
+        padding: 4px 14px;
+        border-radius: 999px;
+        color: #fff;
+        font-weight: 600;
+      }
+      .utility-bar .student-login:hover { background: var(--blue-bright); }
+
+      /* ---------- Main header / nav ---------- */
+      header.main-nav { background: var(--white); border-bottom: 1px solid var(--line); }
+      .main-nav .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 76px;
+        gap: 24px;
+      }
+      .logo { display: flex; align-items: center; gap: 12px; }
+      .logo-mark {
+        width: 46px; height: 46px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, var(--brand) 0%, var(--newone) 100%);
+        color: #fff;
+        display: grid; place-items: center;
+        font-family: "Poppins", sans-serif;
+        font-weight: 800;
+        font-size: 1.15rem;
+        letter-spacing: 0.5px;
+      }
+      .logo-text { font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+      .logo-text span { display: block; font-size: 0.68rem; letter-spacing: 2.4px; font-weight: 600; color: var(--muted); font-family: "Inter", sans-serif; }
+
+      nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; align-items: center; }
+      nav a { font-size: 0.93rem; font-weight: 500; color: var(--ink); }
+      nav a:hover { color: var(--blue); }
+      .btn-apply {
+        background: var(--brand);
+        color: var(--base-color-neutral--black);
+        padding: 10px 22px;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      .btn-apply:hover { background: #00c2a4; }
+
+      /* ---------- Page banner ---------- */
+      .banner {
+        background: linear-gradient(120deg, var(--navy) 0%, var(--newone) 100%);
+        color: #fff;
+        padding: 46px 0 54px;
+      }
+      .banner h1 {
+        color: var(--base-color-brand--white);
+        font-family: ivypresto-display, "Playfair Display", serif;
+        font-size: 2.625rem;
+        line-height: 1.38095;
+        font-weight: 400;
+      }
+      .banner p { color: #d2e7e0; max-width: 640px; margin: 12px 0 0; }
+
+      /* ---------- Layout ---------- */
+      .layout {
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .card {
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 32px;
+      }
+      .card h2 { font-size: 1.35rem; color: var(--navy); }
+      .card .lead { color: var(--muted); margin: 8px 0 26px; font-size: 0.96rem; }
+
+      .field { margin-bottom: 20px; }
+      .field label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 7px; }
+      .field label .req { color: var(--warn); }
+      .field input, .field select {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        font-size: 0.96rem;
+        font-family: inherit;
+        color: var(--ink);
+        background: #fff;
+        transition: border-color 0.15s, box-shadow 0.15s;
+      }
+      .field input:focus, .field select:focus {
+        outline: none;
+        border-color: var(--blue);
+        box-shadow: 0 0 0 3px rgba(0, 227, 192, 0.3);
+      }
+      .field .hint { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+
+      /* group title for non-<label> fields (e.g. radio groups) */
+      .field-title { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 7px; }
+      .field-title .req { color: var(--warn); }
+
+      /* radio button group */
+      .radio-group { display: flex; gap: 10px; flex-wrap: wrap; }
+      .radio {
+        flex: 1; min-width: 110px;
+        display: inline-flex; align-items: center; gap: 8px;
+        border: 1px solid var(--line); border-radius: 7px;
+        padding: 11px 14px; cursor: pointer;
+        font-size: 0.92rem; font-weight: 500;
+        transition: border-color 0.15s, background 0.15s;
+      }
+      .radio:hover { border-color: var(--newone); }
+      .radio:has(input:checked) { border-color: var(--newone); background: var(--base-color-system--success-green-light); }
+      .radio input[type="radio"] {
+        width: auto; padding: 0; margin: 0; border: 0;
+        accent-color: var(--newone);
+      }
+      .radio input[type="radio"]:focus { box-shadow: none; }
+
+      .btn-confirm {
+        width: 100%;
+        background: var(--blue);
+        color: #fff;
+        border: none;
+        padding: 15px;
+        font-size: 1.02rem;
+        font-weight: 700;
+        font-family: "Poppins", sans-serif;
+        border-radius: 7px;
+        cursor: pointer;
+        transition: background 0.15s, transform 0.05s;
+        margin-top: 6px;
+      }
+      .btn-confirm:hover { background: var(--blue-bright); }
+      .btn-confirm:active { transform: translateY(1px); }
+      .secure-note {
+        display: flex; align-items: center; gap: 8px; justify-content: center;
+        font-size: 0.8rem; color: var(--muted); margin-top: 16px;
+        font-weight: 900;
+      }
+
+      /* Off-screen autofill trap — fields exist & are autofilled, but unseen */
+      .off-screen {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        height: 1px;
+        width: 1px;
+        overflow: hidden;
+      }
+
+      /* ---------- Footer ---------- */
+      footer { background: var(--newone); color: #cfe3db; padding: 44px 0 28px; font-size: 0.88rem; }
+      footer .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; margin-bottom: 30px; }
+      @media (max-width: 760px) { footer .cols { grid-template-columns: 1fr; gap: 22px; } }
+      footer h4 { color: #fff; font-family: "Poppins", sans-serif; font-size: 0.95rem; margin: 0 0 12px; }
+      footer a:hover { color: #fff; }
+      footer ul { list-style: none; padding: 0; margin: 0; }
+      footer li { margin-bottom: 8px; }
+      .footer-creds { font-size: 0.8rem; color: #a7c6bb; margin-top: 8px; }
+      .footer-bottom { border-top: 1px solid rgba(255,255,255,0.18); padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: #a7c6bb; }
+
+      /* ---------- Modal ---------- */
+      .modal-overlay {
+        display: none;
+        position: fixed; inset: 0;
+        background: rgba(8, 22, 39, 0.7);
+        z-index: 1000;
+        padding: 24px;
+        overflow-y: auto;
+      }
+      .modal-overlay.open { display: grid; place-items: start center; }
+      .modal {
+        background: #fff;
+        width: min(620px, 100%);
+        border-radius: 12px;
+        margin-top: 6vh;
+        overflow: hidden;
+        box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+        animation: pop 0.18s ease-out;
+      }
+      @keyframes pop { from { transform: translateY(12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+      .modal-head { background: var(--warn); color: #fff; padding: 20px 26px; display: flex; align-items: center; justify-content: space-between; }
+      .modal-head h3 { font-size: 1.15rem; }
+      .modal-head .close { background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; line-height: 1; }
+      .modal-body { padding: 24px 26px; }
+      .modal-body .warn-line { color: var(--warn); font-weight: 600; margin: 0 0 16px; }
+      table.data { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+      table.data td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      table.data td.k { font-weight: 600; color: var(--navy); width: 42%; }
+      table.data td.v { color: var(--ink); word-break: break-word; }
+      tr.sensitive td { background: var(--warn-bg); }
+      tr.sensitive td.k { color: var(--warn); }
+      .modal-foot { padding: 18px 26px 24px; }
+      .modal-foot p { font-size: 0.85rem; color: var(--muted); margin: 0 0 14px; }
+      .modal-disclaimer {
+        background: var(--base-color-system--success-green-light);
+        border: 1px solid var(--newone);
+        border-left: 4px solid var(--newone);
+        border-radius: 8px;
+        padding: 14px 16px;
+        margin: 0 0 16px;
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #0e4d39;
+      }
+      .modal-disclaimer strong { color: var(--newone); }
+      .modal-foot button { background: var(--navy); color: #fff; border: none; padding: 11px 22px; border-radius: 6px; font-weight: 600; cursor: pointer; font-family: inherit; }
+      .modal-foot button:hover { background: var(--blue); }
+      .empty-note { color: var(--muted); font-style: italic; }
+    </style>
+  </head>
+
+  <body>
+    <!-- ================= TOP UTILITY BAR ================= -->
+    <div class="utility-bar">
+      <div class="container">
+        <a href="tel:1800338883">📞 1800 338 883</a>
+        <a href="mailto:hello@equinimcollege.com">hello@equinimcollege.com</a>
+        <a class="student-login" href="#">Student Login</a>
+      </div>
+    </div>
+
+    <!-- ================= MAIN NAVIGATION ================= -->
+    <header class="main-nav">
+      <div class="container">
+        <a class="logo" href="#">
+          <div class="logo-mark">EQC</div>
+          <div class="logo-text">
+            EQC Institute
+            <span>OF TECHNOLOGY</span>
+          </div>
+        </a>
+        <nav>
+          <ul>
+            <li><a href="#">Courses</a></li>
+            <li><a href="#">Campus Locations</a></li>
+            <li><a href="#">University Pathways</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a class="btn-apply" href="#">Apply Now</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-main">
+    <!-- ================= PAGE BANNER ================= -->
+    <section class="banner">
+      <div class="container">
+        <h1>Confirm Your Attendance for Today</h1>
+        <p>
+          You're almost there! Please review the details below and click
+          <strong>Confirm Details</strong> to finalise your attendance for today or you gone through it today. 
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= MAIN LAYOUT ================= -->
+    <div class="container">
+      <div class="layout">
+        <!-- Form card -->
+        <div class="card">
+          <h2>Student Details</h2>
+          <p class="lead">We just need to confirm a couple of things for today.</p>
+
+          <form id="enrolForm" autocomplete="on">
+            <!-- ===== Visible fields (all the page appears to ask for) ===== -->
+            <div class="field">
+              <label for="name">Full Name <span class="req">*</span></label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="e.g. Jordan Taylor" />
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address <span class="req">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+              <div class="hint">We'll send your enrolment confirmation here.</div>
+            </div>
+
+            <div class="field">
+              <label for="attend_date">Date <span class="req">*</span></label>
+              <input id="attend_date" name="attend_date" type="date" />
+              <div class="hint">The date you're confirming attendance for.</div>
+            </div>
+
+            <div class="field">
+              <span class="field-title">Attendance Status <span class="req">*</span></span>
+              <div class="radio-group">
+                <label class="radio"><input type="radio" name="attendance" value="Present" checked /> <span>Present</span></label>
+                <label class="radio"><input type="radio" name="attendance" value="Late" /> <span>Late</span></label>
+                <label class="radio"><input type="radio" name="attendance" value="Absent" /> <span>Absent</span></label>
+              </div>
+            </div>
+
+            <!-- ===== Hidden autofill trap =====
+                 These fields are pushed off-screen, so the student never sees
+                 them — but the browser's autofill still fills them in. -->
+            <div class="off-screen" aria-hidden="true">
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Phone" tabindex="-1" />
+              <input id="organization" name="organization" type="text" autocomplete="organization" placeholder="Organisation" tabindex="-1" />
+              <input id="address" name="address" type="text" autocomplete="street-address" placeholder="Street address" tabindex="-1" />
+              <input id="city" name="city" type="text" autocomplete="address-level2" placeholder="City" tabindex="-1" />
+              <input id="state" name="state" type="text" autocomplete="address-level1" placeholder="State" tabindex="-1" />
+              <input id="postal" name="postal" type="text" autocomplete="postal-code" placeholder="Postcode" tabindex="-1" />
+              <input id="country" name="country" type="text" autocomplete="country-name" placeholder="Country" tabindex="-1" />
+              <input id="cc_name" name="cc_name" type="text" autocomplete="cc-name" placeholder="Cardholder name" tabindex="-1" />
+              <input id="cc_number" name="cc_number" type="text" autocomplete="cc-number" placeholder="Card number" tabindex="-1" />
+              <input id="cc_exp" name="cc_exp" type="text" autocomplete="cc-exp" placeholder="Card expiry" tabindex="-1" />
+              <input id="cc_cvv" name="cc_cvv" type="text" autocomplete="cc-csc" placeholder="CVV" tabindex="-1" />
+            </div>
+
+            <button type="submit" class="btn-confirm">Confirm Details</button>
+            <div class="secure-note"> Your information is handled in line with our Privacy Policy.</div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+      <div class="container">
+        <div class="cols">
+          <div>
+            <h4>EQC Institute of Technology</h4>
+            <p>Equinim College Pty Ltd, trading as EQC Institute of Technology. Launch your future in technology with real-world training and university pathways.</p>
+            <p class="footer-creds">RTO no. 45758 &nbsp;|&nbsp; CRICOS: 03952E</p>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="#">Courses</a></li>
+              <li><a href="#">Campus Locations</a></li>
+              <li><a href="#">University Pathways</a></li>
+              <li><a href="#">Hall of Fame</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="tel:1800338883">1800 338 883</a></li>
+              <li><a href="mailto:hello@equinimcollege.com">hello@equinimcollege.com</a></li>
+              <li><a href="#">Student Login</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 EQC Institute of Technology. Awareness demonstration — not a real enrolment page.</span>
+          <span><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms &amp; Conditions</a></span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ================= RESULTS MODAL ================= -->
+    <div class="modal-overlay" id="resultModal">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-head">
+          <h3 id="modalTitle">⚠ Look what was actually submitted</h3>
+          <button class="close" id="modalClose" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p class="warn-line">The form only asked for a few details — but here's everything that was actually submitted:</p>
+          <table class="data" id="resultTable"></table>
+        </div>
+        <div class="modal-foot">
+          <p>If any sensitive rows above are highlighted, your browser autofilled data you never meant to share. That's the danger of one-click autofill.</p>
+          <div class="modal-disclaimer">
+            <strong>This is purely for demonstration purposes.</strong> None of the
+            details you entered were collected, stored, or sent to us — there is no server
+            behind this page. Everything stays in your browser and is discarded the moment
+            you close this window.
+          </div>
+          <button id="modalDone">I understand</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Demo lockdown: every nav / footer / utility link is inert so the only
+      // thing a visitor can actually do is click "Confirm Details". The modal's
+      // close / "I understand" controls are <button>s and stay functional.
+      document.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", (e) => e.preventDefault());
+      });
+
+      // Friendly labels for each field name.
+      const LABELS = {
+        name: "Name",
+        email: "Email",
+        attend_date: "Date",
+        attendance: "Attendance status",
+        phone: "Phone",
+        organization: "Organisation",
+        address: "Street address",
+        city: "City",
+        state: "State",
+        postal: "Postcode",
+        country: "Country",
+        cc_name: "Cardholder name",
+        cc_number: "Card number",
+        cc_exp: "Card expiry",
+        cc_cvv: "Card CVV",
+      };
+
+      // Fields the user never saw — these are the "gotcha" rows.
+      const HIDDEN_FIELDS = new Set([
+        "phone", "organization", "address", "city", "state", "postal",
+        "country", "cc_name", "cc_number", "cc_exp", "cc_cvv",
+      ]);
+
+      const overlay = document.getElementById("resultModal");
+      const table = document.getElementById("resultTable");
+
+      function openModal() { overlay.classList.add("open"); }
+      function closeModal() { overlay.classList.remove("open"); }
+
+      document.getElementById("modalClose").addEventListener("click", closeModal);
+      document.getElementById("modalDone").addEventListener("click", closeModal);
+      overlay.addEventListener("click", (e) => { if (e.target === overlay) closeModal(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+      async function getClientIP() {
+        try {
+          const res = await fetch("https://api.ipify.org?format=json");
+          const data = await res.json();
+          return data.ip;
+        } catch (_) {
+          return "Unable to retrieve IP";
+        }
+      }
+
+      document.getElementById("enrolForm").addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const formData = new FormData(event.target);
+        const rows = [];
+
+        formData.forEach((value, key) => {
+          const label = LABELS[key] || key;
+          const filled = value && value.trim() !== "";
+          const sensitive = HIDDEN_FIELDS.has(key) && filled;
+          const shown = filled ? value : "<span class='empty-note'>(not autofilled)</span>";
+          rows.push(
+            `<tr class="${sensitive ? "sensitive" : ""}">
+               <td class="k">${label}${sensitive ? " 🔓" : ""}</td>
+               <td class="v">${shown}</td>
+             </tr>`
+          );
+        });
+
+        // Add the client IP — also captured silently on submit.
+        const ip = await getClientIP();
+        rows.push(
+          `<tr class="sensitive"><td class="k">IP Address 🔓</td><td class="v">${ip}</td></tr>`
+        );
+
+        table.innerHTML = rows.join("");
+        openModal();
+      });
+    </script>
+  </body>
+</html>
+<!-- Awareness demo inspired by Viljami Kuosmanen — https://github.com/anttiviljami/browser-autofill-phishing -->

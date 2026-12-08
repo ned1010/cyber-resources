@@ -1,0 +1,22 @@
+name = "rate-limiter-demo"
+main = "worker/index.js"
+compatibility_date = "2025-09-01"
+
+# Serve the static Next.js export. The Worker only runs for /api/* (see
+# run_worker_first); every other path is served straight from web/out.
+[assets]
+directory = "./web/out"
+binding = "ASSETS"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*"]
+
+# One Durable Object holds all demo state (counters + per-IP buckets) so the
+# bot-flood and limiter stay consistent across the edge.
+[[durable_objects.bindings]]
+name = "RATE_LIMITER"
+class_name = "RateLimiterState"
+
+# new_sqlite_classes (not new_classes) so this works on the Workers Free plan.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RateLimiterState"]

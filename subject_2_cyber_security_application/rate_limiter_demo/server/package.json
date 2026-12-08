@@ -1,0 +1,15 @@
+{
+  "name": "rate-limiter-demo-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One Express server with two endpoint groups: /no-limit/* (accepts all) and /rate-limit/* (configurable fixed-window limiter).",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

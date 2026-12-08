@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EQC Institute of Technology — Apply Now</title>
+
+    <!-- ======================================================================
+         SECURITY-AWARENESS DEMONSTRATION  ·  "PROTECTED" FORM
+         The counterpart to contact-us.html (which has no protection at all).
+         This application form enforces:
+           • client-side validation on every field (required, format, length)
+           • a Cloudflare Turnstile "are you a robot" challenge
+         The submit button stays disabled until BOTH the fields are valid AND
+         the Turnstile token is present — so empty/garbage/bot submissions are
+         stopped before they go anywhere.
+
+         CLOUDFLARE TURNSTILE TEST KEYS (no signup required):
+           Site keys (used below in data-sitekey):
+             1x00000000000000000000AA  → always passes (used here)
+             2x00000000000000000000AB  → always blocks
+             3x00000000000000000000FF  → forces an interactive challenge
+           Secret keys (for SERVER-SIDE verification — see note in the page):
+             1x0000000000000000000000000000000AA  → always passes
+             2x0000000000000000000000000000000AA  → always fails
+             3x0000000000000000000000000000000AA  → "token already spent"
+         Swap data-sitekey for your real key (from dash.cloudflare.com → Turnstile)
+         when you go live. For education / awareness training only.
+    ======================================================================= -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Cloudflare Turnstile widget script -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+    <style>
+      :root {
+        /* ===== EQC design tokens (shared with the other demos) ===== */
+        --base-color-brand--color: #00e3c0;
+        --base-color-neutral--black: black;
+        --base-color-system--success-green: #146b50;
+        --base-color-system--success-green-light: #e4f3ed;
+        --base-color-system--error-red: #c0392b;
+        --base-color-system--error-red-light: #fdecea;
+
+        --cta: var(--base-color-system--success-green);
+        --grey: #d8d8d8;
+        --newone: #146b50;
+
+        --navy: var(--base-color-neutral--black);
+        --brand: var(--base-color-brand--color);
+        --blue: var(--cta);
+        --blue-bright: #1c8a67;
+        --blue-dark: #0e4d39;
+        --ink: #2b2b2b;
+        --muted: #6b6b6b;
+        --line: var(--grey);
+        --surface: #f1f1f1;
+        --white: #ffffff;
+        --warn: var(--base-color-system--error-red);
+        --warn-bg: var(--base-color-system--error-red-light);
+        --ok: var(--base-color-system--success-green);
+        --ok-bg: var(--base-color-system--success-green-light);
+        --radius: 10px;
+        --shadow: 0 18px 50px rgba(0, 0, 0, 0.12);
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        color: var(--ink);
+        background: var(--surface);
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      h1, h2, h3, .logo-text { font-family: "Poppins", "Inter", sans-serif; line-height: 1.2; margin: 0; }
+      a { color: inherit; text-decoration: none; }
+      .container { width: min(1140px, 92%); margin: 0 auto; }
+      .page-main { flex: 1 0 auto; display: flex; flex-direction: column; }
+      .page-main > .container { flex: 1; display: flex; align-items: flex-start; justify-content: center; padding: 40px 0; }
+
+      /* ---------- Top utility bar ---------- */
+      .utility-bar { background: var(--navy); color: #cfd3d2; font-size: 0.82rem; }
+      .utility-bar .container { display: flex; justify-content: flex-end; gap: 22px; align-items: center; height: 40px; flex-wrap: wrap; }
+      .utility-bar a:hover { color: #fff; }
+      .utility-bar .student-login { background: var(--blue); padding: 4px 14px; border-radius: 999px; color: #fff; font-weight: 600; }
+      .utility-bar .student-login:hover { background: var(--blue-bright); }
+
+      /* ---------- Main header / nav ---------- */
+      header.main-nav { background: var(--white); border-bottom: 1px solid var(--line); }
+      .main-nav .container { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
+      .logo { display: flex; align-items: center; gap: 12px; }
+      .logo-mark {
+        width: 46px; height: 46px; border-radius: 9px;
+        background: linear-gradient(135deg, var(--brand) 0%, var(--newone) 100%);
+        color: #fff; display: grid; place-items: center;
+        font-family: "Poppins", sans-serif; font-weight: 800; font-size: 1.15rem; letter-spacing: 0.5px;
+      }
+      .logo-text { font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+      .logo-text span { display: block; font-size: 0.68rem; letter-spacing: 2.4px; font-weight: 600; color: var(--muted); font-family: "Inter", sans-serif; }
+
+      nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; align-items: center; }
+      nav a { font-size: 0.93rem; font-weight: 500; color: var(--ink); }
+      nav a:hover { color: var(--blue); }
+      .btn-apply { background: var(--brand); color: var(--base-color-neutral--black); padding: 10px 22px; border-radius: 6px; font-weight: 600; font-size: 0.9rem; }
+      .btn-apply:hover { background: #00c2a4; }
+
+      /* ---------- Page banner ---------- */
+      .banner { background: linear-gradient(120deg, var(--navy) 0%, var(--newone) 100%); color: #fff; padding: 46px 0 54px; }
+      .banner h1 { color: #fff; font-family: "Playfair Display", serif; font-size: 2.625rem; line-height: 1.38; font-weight: 400; }
+      .banner p { color: #d2e7e0; max-width: 640px; margin: 12px 0 0; }
+
+      /* ---------- Layout ---------- */
+      .layout { width: 100%; max-width: 600px; margin: 0 auto; }
+
+      .card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 32px; }
+      .card h2 { font-size: 1.35rem; color: var(--navy); }
+      .card .lead { color: var(--muted); margin: 8px 0 26px; font-size: 0.96rem; }
+
+      .field { margin-bottom: 20px; }
+      .field label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 7px; }
+      .field label .req { color: var(--warn); }
+      .field input, .field select, .field textarea {
+        width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 7px;
+        font-size: 0.96rem; font-family: inherit; color: var(--ink); background: #fff;
+        transition: border-color 0.15s, box-shadow 0.15s;
+      }
+      .field textarea { resize: vertical; min-height: 110px; }
+      .field input:focus, .field select:focus, .field textarea:focus {
+        outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0, 227, 192, 0.3);
+      }
+      .field .hint { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+
+      /* ---- validation states ---- */
+      .field.invalid input, .field.invalid select, .field.invalid textarea { border-color: var(--warn); }
+      .field.invalid input:focus, .field.invalid select:focus, .field.invalid textarea:focus { box-shadow: 0 0 0 3px rgba(192,57,43,0.25); }
+      .field.valid input, .field.valid select, .field.valid textarea { border-color: var(--ok); }
+      .field .error-msg { display: none; color: var(--warn); font-size: 0.8rem; margin-top: 6px; font-weight: 600; }
+      .field.invalid .error-msg { display: block; }
+
+      /* ---- Turnstile holder ---- */
+      .captcha-field { margin-bottom: 20px; }
+      .captcha-field .label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 7px; }
+      .captcha-field .label .req { color: var(--warn); }
+      .cf-turnstile { min-height: 65px; }
+      .captcha-field .error-msg { display: none; color: var(--warn); font-size: 0.8rem; margin-top: 6px; font-weight: 600; }
+      .captcha-field.invalid .error-msg { display: block; }
+
+      .btn-confirm {
+        width: 100%; background: var(--blue); color: #fff; border: none; padding: 15px;
+        font-size: 1.02rem; font-weight: 700; font-family: "Poppins", sans-serif;
+        border-radius: 7px; cursor: pointer; transition: background 0.15s, transform 0.05s, opacity 0.15s; margin-top: 6px;
+      }
+      .btn-confirm:hover:not(:disabled) { background: var(--blue-bright); }
+      .btn-confirm:active:not(:disabled) { transform: translateY(1px); }
+      .btn-confirm:disabled { opacity: 0.5; cursor: not-allowed; }
+      .secure-note { display: flex; align-items: center; gap: 8px; justify-content: center; font-size: 0.8rem; color: var(--muted); margin-top: 16px; }
+
+      /* ---------- "Protected" awareness panel ---------- */
+      .ok-panel { margin-top: 22px; background: var(--ok-bg); border: 1px solid var(--newone); border-left: 4px solid var(--newone); border-radius: 8px; padding: 16px 18px; }
+      .ok-panel h3 { color: var(--newone); font-size: 1rem; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+      .ok-panel p { font-size: 0.88rem; margin: 0 0 10px; }
+      .ok-panel ul { margin: 0 0 10px; padding-left: 20px; font-size: 0.86rem; color: var(--ink); }
+      .ok-panel li { margin-bottom: 4px; }
+      .ok-panel .note { font-size: 0.82rem; color: #0e4d39; background: #fff; border: 1px dashed var(--newone); border-radius: 6px; padding: 10px 12px; margin: 6px 0 0; }
+      .ok-panel .compare { display: inline-block; margin-top: 12px; font-weight: 600; color: var(--warn); text-decoration: underline; }
+
+      /* ---------- Footer ---------- */
+      footer { background: var(--newone); color: #cfe3db; padding: 44px 0 28px; font-size: 0.88rem; }
+      footer .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; margin-bottom: 30px; }
+      @media (max-width: 760px) { footer .cols { grid-template-columns: 1fr; gap: 22px; } }
+      footer h4 { color: #fff; font-family: "Poppins", sans-serif; font-size: 0.95rem; margin: 0 0 12px; }
+      footer a:hover { color: #fff; }
+      footer ul { list-style: none; padding: 0; margin: 0; }
+      footer li { margin-bottom: 8px; }
+      .footer-creds { font-size: 0.8rem; color: #a7c6bb; margin-top: 8px; }
+      .footer-bottom { border-top: 1px solid rgba(255,255,255,0.18); padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: #a7c6bb; }
+
+      /* ---------- Success modal ---------- */
+      .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(8, 22, 39, 0.7); z-index: 1000; padding: 24px; overflow-y: auto; }
+      .modal-overlay.open { display: grid; place-items: start center; }
+      .modal { background: #fff; width: min(560px, 100%); border-radius: 12px; margin-top: 8vh; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.45); animation: pop 0.18s ease-out; }
+      @keyframes pop { from { transform: translateY(12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+      .modal-head { background: var(--ok); color: #fff; padding: 20px 26px; display: flex; align-items: center; justify-content: space-between; }
+      .modal-head h3 { font-size: 1.15rem; }
+      .modal-head .close { background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; line-height: 1; }
+      .modal-body { padding: 24px 26px; }
+      .modal-body p { margin: 0 0 14px; font-size: 0.95rem; }
+      .modal-disclaimer { background: var(--ok-bg); border: 1px solid var(--newone); border-radius: 8px; padding: 14px 16px; font-size: 0.95rem; line-height: 1.5; color: #0e4d39; }
+      .modal-foot { padding: 0 26px 24px; }
+      .modal-foot button { background: var(--navy); color: #fff; border: none; padding: 11px 22px; border-radius: 6px; font-weight: 600; cursor: pointer; font-family: inherit; }
+      .modal-foot button:hover { background: var(--blue); }
+    </style>
+  </head>
+
+  <body>
+    <!-- ================= TOP UTILITY BAR ================= -->
+    <div class="utility-bar">
+      <div class="container">
+        <a href="tel:1800338883">📞 1800 338 883</a>
+        <a href="mailto:hello@equinimcollege.com">hello@equinimcollege.com</a>
+        <a class="student-login" href="#">Student Login</a>
+      </div>
+    </div>
+
+    <!-- ================= MAIN NAVIGATION ================= -->
+    <header class="main-nav">
+      <div class="container">
+        <a class="logo" href="#">
+          <div class="logo-mark">EQC</div>
+          <div class="logo-text">
+            EQC Institute
+            <span>OF TECHNOLOGY</span>
+          </div>
+        </a>
+        <nav>
+          <ul>
+            <li><a href="#">Courses</a></li>
+            <li><a href="#">Campus Locations</a></li>
+            <li><a href="#">University Pathways</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="contact-us.html">Contact</a></li>
+            <li><a class="btn-apply" href="#">Apply Now</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <!-- ================= PAGE BANNER ================= -->
+      <section class="banner">
+        <div class="container">
+          <h1>Apply Now</h1>
+          <p>
+            Start your application below. This form <strong>validates every field</strong>
+            and uses a Cloudflare Turnstile "are you a robot" check — so unlike our
+            contact form, empty, malformed and bot submissions are stopped here.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= MAIN LAYOUT ================= -->
+      <div class="container">
+        <div class="layout">
+          <!-- Application form card -->
+          <div class="card">
+            <h2>Application Form</h2>
+            <p class="lead">All fields are required and checked before you can submit.</p>
+
+            <form id="applyForm" novalidate>
+              <div class="field" data-field="name">
+                <label for="name">Full Name <span class="req">*</span></label>
+                <input id="name" name="name" type="text" placeholder="e.g. Jordan Taylor" autocomplete="name" />
+                <div class="error-msg">Please enter your full name (letters only, at least 2 characters).</div>
+              </div>
+
+              <div class="field" data-field="email">
+                <label for="email">Email Address <span class="req">*</span></label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" />
+                <div class="error-msg">Please enter a valid email address (e.g. name@example.com).</div>
+              </div>
+
+              <div class="field" data-field="phone">
+                <label for="phone">Phone Number <span class="req">*</span></label>
+                <input id="phone" name="phone" type="tel" placeholder="04xx xxx xxx" autocomplete="tel" inputmode="tel" />
+                <div class="error-msg">Please enter a valid phone number (8–15 digits).</div>
+              </div>
+
+              <div class="field" data-field="program">
+                <label for="program">Program of Interest <span class="req">*</span></label>
+                <select id="program" name="program">
+                  <option value="">— Select a program —</option>
+                  <option value="diploma-it">Diploma of Information Technology</option>
+                  <option value="cyber">Certificate IV in Cyber Security</option>
+                  <option value="software">Diploma of Software Development</option>
+                  <option value="data">Diploma of Data Analytics</option>
+                </select>
+                <div class="error-msg">Please choose a program.</div>
+              </div>
+
+              <div class="field" data-field="statement">
+                <label for="statement">Personal Statement <span class="req">*</span></label>
+                <textarea id="statement" name="statement" placeholder="Tell us briefly why you'd like to study with us…"></textarea>
+                <div class="error-msg">Please write at least 20 characters.</div>
+                <div class="hint"><span id="charCount">0</span> / 20 characters minimum</div>
+              </div>
+
+              <!-- ===== Cloudflare Turnstile "are you a robot" check ===== -->
+              <div class="captcha-field" data-field="captcha">
+                <span class="label">Verify you're human <span class="req">*</span></span>
+                <!-- data-sitekey is the official TEST key that always passes.
+                     Replace with your real site key for production. -->
+                <div
+                  class="cf-turnstile"
+                  data-sitekey="1x00000000000000000000AA"
+                  data-callback="onTurnstileSuccess"
+                  data-expired-callback="onTurnstileExpired"
+                  data-error-callback="onTurnstileError"
+                  data-theme="light"
+                ></div>
+                <div class="error-msg">Please complete the "are you a robot" check.</div>
+              </div>
+
+              <button type="submit" class="btn-confirm" id="submitBtn" disabled>Submit Application</button>
+              <div class="secure-note">🔒 Validation + Turnstile must pass before this submits.</div>
+            </form>
+          </div>
+
+          <!-- ===== Awareness panel: why this is safer ===== -->
+          <!-- <div class="ok-panel">
+            <h3>✓ Why this form is protected</h3>
+            <p>This form blocks the abuse that the unprotected contact form allows:</p>
+            <ul>
+              <li>Every field is <strong>required</strong> and format-checked (name, email, phone, statement length)</li>
+              <li>The submit button is <strong>disabled</strong> until everything is valid</li>
+              <li>A <strong>Cloudflare Turnstile</strong> challenge proves a human is present, stopping scripted bots</li>
+            </ul>
+            <p class="note">
+              <strong>Honest caveat:</strong> these checks run in the browser, so they
+              improve UX and stop casual bots — but a determined attacker can bypass
+              client-side code. Real enforcement also requires <strong>server-side
+              verification</strong> of the Turnstile token (using the secret key against
+              <code>siteverify</code>) plus server-side validation and rate limiting.
+            </p>
+            <a class="compare" href="contact-us.html">→ Compare with the unprotected contact form</a>
+          </div> -->
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+      <div class="container">
+        <div class="cols">
+          <div>
+            <h4>EQC Institute of Technology</h4>
+            <p>Equinim College Pty Ltd, trading as EQC Institute of Technology. Launch your future in technology with real-world training and university pathways.</p>
+            <p class="footer-creds">RTO no. 45758 &nbsp;|&nbsp; CRICOS: 03952E</p>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="#">Courses</a></li>
+              <li><a href="#">Campus Locations</a></li>
+              <li><a href="#">University Pathways</a></li>
+              <li><a href="#">Hall of Fame</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="tel:1800338883">1800 338 883</a></li>
+              <li><a href="mailto:hello@equinimcollege.com">hello@equinimcollege.com</a></li>
+              <li><a href="#">Student Login</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 EQC Institute of Technology. Awareness demonstration — not a real application page.</span>
+          <span><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms &amp; Conditions</a></span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ================= SUCCESS MODAL ================= -->
+    <div class="modal-overlay" id="resultModal">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-head">
+          <h3 id="modalTitle">✓ Application received</h3>
+          <button class="close" id="modalClose" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p>Thanks! Your application passed validation and the human check, so it would now be submitted.</p>
+          <div class="modal-disclaimer">
+            <strong>This is purely for demonstration purposes.</strong> Nothing was
+            collected, stored, or sent — there is no server behind this page. The
+            Turnstile widget used a public test key that always passes.
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button id="modalDone">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Inert nav/footer links except the cross-links to the other demo.
+      document.querySelectorAll("a").forEach((link) => {
+        if (!link.classList.contains("compare") && link.getAttribute("href") !== "contact-us.html") {
+          link.addEventListener("click", (e) => e.preventDefault());
+        }
+      });
+
+      const form = document.getElementById("applyForm");
+      const submitBtn = document.getElementById("submitBtn");
+      const charCount = document.getElementById("charCount");
+
+      // Holds the token Cloudflare hands back when the challenge is solved.
+      let turnstileToken = "";
+
+      // ---- Per-field validation rules ----
+      const validators = {
+        name: (v) => /^[A-Za-z][A-Za-z .'-]{1,}$/.test(v.trim()),
+        email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
+        phone: (v) => /^[0-9]{8,15}$/.test(v.replace(/[\s()+-]/g, "")),
+        program: (v) => v !== "",
+        statement: (v) => v.trim().length >= 20,
+      };
+
+      function fieldEl(name) {
+        return document.querySelector(`.field[data-field="${name}"]`);
+      }
+
+      // Validate one field; optionally show the error state.
+      function validateField(name, show) {
+        const wrap = fieldEl(name);
+        const input = document.getElementById(name);
+        const ok = validators[name](input.value);
+        if (show) {
+          wrap.classList.toggle("invalid", !ok);
+          wrap.classList.toggle("valid", ok);
+        }
+        return ok;
+      }
+
+      function allFieldsValid() {
+        return Object.keys(validators).every((name) => validators[name](document.getElementById(name).value));
+      }
+
+      // Enable submit only when every field is valid AND Turnstile is solved.
+      function refreshSubmitState() {
+        submitBtn.disabled = !(allFieldsValid() && turnstileToken !== "");
+      }
+
+      // Wire live validation on each field.
+      Object.keys(validators).forEach((name) => {
+        const input = document.getElementById(name);
+        const evt = input.tagName === "SELECT" ? "change" : "input";
+        input.addEventListener(evt, () => {
+          validateField(name, true);
+          refreshSubmitState();
+        });
+        input.addEventListener("blur", () => validateField(name, true));
+      });
+
+      // Character counter for the statement.
+      document.getElementById("statement").addEventListener("input", (e) => {
+        charCount.textContent = e.target.value.trim().length;
+      });
+
+      // ---- Turnstile callbacks (referenced by data-* attributes) ----
+      window.onTurnstileSuccess = function (token) {
+        turnstileToken = token;
+        document.querySelector('.captcha-field').classList.remove("invalid");
+        refreshSubmitState();
+      };
+      window.onTurnstileExpired = function () {
+        turnstileToken = "";
+        refreshSubmitState();
+      };
+      window.onTurnstileError = function () {
+        turnstileToken = "";
+        refreshSubmitState();
+      };
+
+      // ---- Submit handler ----
+      const overlay = document.getElementById("resultModal");
+      function openModal() { overlay.classList.add("open"); }
+      function closeModal() { overlay.classList.remove("open"); }
+      document.getElementById("modalClose").addEventListener("click", closeModal);
+      document.getElementById("modalDone").addEventListener("click", () => {
+        closeModal();
+        // Reset the form + Turnstile after a successful demo submit.
+        form.reset();
+        charCount.textContent = "0";
+        Object.keys(validators).forEach((name) => fieldEl(name).classList.remove("valid", "invalid"));
+        turnstileToken = "";
+        if (window.turnstile) window.turnstile.reset();
+        refreshSubmitState();
+      });
+      overlay.addEventListener("click", (e) => { if (e.target === overlay) closeModal(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        // Re-validate everything and surface any remaining errors.
+        let ok = true;
+        Object.keys(validators).forEach((name) => { if (!validateField(name, true)) ok = false; });
+
+        const captchaWrap = document.querySelector('.captcha-field');
+        if (turnstileToken === "") {
+          captchaWrap.classList.add("invalid");
+          ok = false;
+        } else {
+          captchaWrap.classList.remove("invalid");
+        }
+
+        if (!ok) return; // blocked — exactly what the unprotected form never does
+
+        // In production you would POST the form + turnstileToken to your server,
+        // which verifies the token with Cloudflare's /siteverify endpoint using
+        // your SECRET key before accepting the submission.
+        openModal();
+      });
+
+      // Initial state.
+      refreshSubmitState();
+    </script>
+  </body>
+</html>
+<!-- "Protected" awareness demo · companion to contact-us.html (unprotected form) -->

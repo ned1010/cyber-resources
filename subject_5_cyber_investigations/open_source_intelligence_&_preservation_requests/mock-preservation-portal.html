@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northbridge Communications — Law Enforcement Request Portal (Training Simulation)</title>
+<style>
+  :root{
+    --ink:#16283b; --ink-2:#23405c; --paper:#f2f4f7; --card:#ffffff;
+    --line:#d6dde6; --text:#1d2733; --muted:#5b6b7c; --accent:#155e75;
+    --accent-soft:#e3eef2; --warn:#b45309; --warn-soft:#fdf3e3;
+    --ok:#1a7f4b; --ok-soft:#e8f5ee; --danger:#b3261e;
+  }
+  *{box-sizing:border-box; margin:0;}
+  body{font-family:"Segoe UI", "Helvetica Neue", Arial, sans-serif; background:var(--paper); color:var(--text); font-size:16px; line-height:1.5;}
+
+  .sim-banner{
+    background:repeating-linear-gradient(45deg, #b45309 0 14px, #92400e 14px 28px);
+    color:#fff; text-align:center; font-weight:700; letter-spacing:.14em;
+    padding:7px 10px; font-size:13px; text-transform:uppercase;
+  }
+  header.portal{
+    background:var(--ink); color:#fff; padding:14px 28px;
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .crest{
+    width:40px; height:40px; border-radius:8px; background:var(--accent);
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; letter-spacing:-.02em;
+  }
+  .brand h1{font-size:18px; font-weight:650; letter-spacing:.01em;}
+  .brand p{font-size:12.5px; color:#aebccb;}
+  .spacer{flex:1;}
+  .drill{
+    display:flex; align-items:center; gap:10px; background:var(--ink-2);
+    border:1px solid #38566f; border-radius:10px; padding:7px 12px;
+  }
+  .drill .label{font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:#aebccb;}
+  .drill .clock{font-variant-numeric:tabular-nums; font-size:21px; font-weight:700; min-width:78px;}
+  .drill .clock.over{color:#ffb4ab;}
+  .drill button{
+    background:transparent; border:1px solid #5a7e9d; color:#dfe9f2; border-radius:7px;
+    padding:4px 11px; font-size:13px; cursor:pointer;
+  }
+  .drill button:hover{background:#2c4a66;}
+  .session{font-size:12.5px; color:#aebccb;}
+
+  .wrap{max-width:1060px; margin:26px auto 60px; padding:0 20px; display:grid; grid-template-columns:230px 1fr; gap:24px;}
+  @media (max-width:820px){ .wrap{grid-template-columns:1fr;} }
+
+  nav.steps{align-self:start; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px; position:sticky; top:14px;}
+  nav.steps ol{list-style:none; padding:0;}
+  nav.steps li{
+    display:flex; gap:10px; align-items:center; padding:10px 10px; border-radius:8px;
+    font-size:14px; color:var(--muted);
+  }
+  nav.steps li .n{
+    width:24px; height:24px; border-radius:50%; border:1.5px solid var(--line);
+    display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:700; flex:none;
+    background:#fff; color:var(--muted);
+  }
+  nav.steps li.active{background:var(--accent-soft); color:var(--accent); font-weight:600;}
+  nav.steps li.active .n{border-color:var(--accent); color:var(--accent);}
+  nav.steps li.done{color:var(--ok);}
+  nav.steps li.done .n{border-color:var(--ok); background:var(--ok); color:#fff;}
+  .demo-tools{margin-top:12px; border-top:1px solid var(--line); padding-top:12px; display:flex; flex-direction:column; gap:8px;}
+  .demo-tools button{
+    border:1px dashed var(--warn); color:var(--warn); background:var(--warn-soft);
+    border-radius:8px; padding:8px 10px; font-size:13px; cursor:pointer; font-weight:600;
+  }
+  .demo-tools button.quiet{border:1px solid var(--line); color:var(--muted); background:#fff; font-weight:500;}
+
+  main{min-width:0;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:26px 28px; box-shadow:0 1px 2px rgba(22,40,59,.05);}
+  .card + .card{margin-top:18px;}
+  h2{font-size:21px; font-weight:650; margin-bottom:4px;}
+  .sub{color:var(--muted); font-size:14.5px; margin-bottom:22px;}
+  fieldset{border:0; padding:0; margin:0 0 4px;}
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:16px 18px;}
+  @media (max-width:680px){ .grid{grid-template-columns:1fr;} }
+  .field{display:flex; flex-direction:column; gap:6px;}
+  .field.full{grid-column:1 / -1;}
+  label{font-size:13.5px; font-weight:600; color:var(--ink);}
+  label .req{color:var(--danger);}
+  input[type=text], input[type=email], input[type=date], select, textarea{
+    font:inherit; font-size:15px; padding:10px 12px; border:1px solid var(--line);
+    border-radius:8px; background:#fff; color:var(--text); width:100%;
+  }
+  textarea{resize:vertical; min-height:74px;}
+  input:focus, select:focus, textarea:focus, button:focus-visible{outline:2px solid var(--accent); outline-offset:1px;}
+  .hint{font-size:12.5px; color:var(--muted);}
+  .hint.key{color:var(--accent); font-weight:600;}
+
+  .choice{display:flex; gap:12px; border:1px solid var(--line); border-radius:10px; padding:14px 16px; cursor:pointer; align-items:flex-start;}
+  .choice + .choice{margin-top:10px;}
+  .choice input{margin-top:4px; accent-color:var(--accent);}
+  .choice .t{font-weight:650; font-size:15px;}
+  .choice .d{font-size:13.5px; color:var(--muted);}
+  .choice:has(input:checked){border-color:var(--accent); background:var(--accent-soft);}
+  .checks{display:grid; grid-template-columns:1fr 1fr; gap:10px 18px;}
+  @media (max-width:680px){ .checks{grid-template-columns:1fr;} }
+  .checks label{display:flex; gap:9px; align-items:flex-start; font-weight:500; font-size:14.5px; cursor:pointer;}
+  .checks input{accent-color:var(--accent); margin-top:3px;}
+
+  .callout{border-left:4px solid var(--accent); background:var(--accent-soft); border-radius:0 8px 8px 0; padding:12px 14px; font-size:13.5px; color:var(--ink); margin-top:16px;}
+  .callout.warn{border-left-color:var(--warn); background:var(--warn-soft);}
+
+  .actions{display:flex; gap:12px; margin-top:26px; align-items:center;}
+  .btn{
+    font:inherit; font-size:15px; font-weight:650; border-radius:9px; cursor:pointer;
+    padding:11px 22px; border:1px solid transparent;
+  }
+  .btn.primary{background:var(--accent); color:#fff;}
+  .btn.primary:hover{background:#104b5e;}
+  .btn.ghost{background:#fff; color:var(--ink); border-color:var(--line);}
+  .btn.ghost:hover{background:var(--paper);}
+  .err{color:var(--danger); font-size:13.5px; font-weight:600; display:none;}
+
+  .review dl{display:grid; grid-template-columns:230px 1fr; row-gap:11px; column-gap:18px; font-size:14.5px;}
+  .review dt{color:var(--muted); font-weight:600;}
+  .review dd{font-weight:500; overflow-wrap:anywhere;}
+  .attest{display:flex; gap:10px; align-items:flex-start; margin-top:20px; font-size:14px; background:var(--paper); border:1px solid var(--line); border-radius:9px; padding:13px 15px;}
+  .attest input{accent-color:var(--accent); margin-top:3px;}
+
+  .confirm{display:none;}
+  .confirm .tick{
+    width:54px; height:54px; border-radius:50%; background:var(--ok); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:28px; margin-bottom:14px;
+  }
+  .refbox{
+    margin:18px 0; border:1.5px dashed var(--ok); background:var(--ok-soft); border-radius:10px;
+    padding:16px 18px;
+  }
+  .refbox .k{font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--ok); font-weight:700;}
+  .refbox .v{font-size:25px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:.02em;}
+  .meta{display:grid; grid-template-columns:230px 1fr; row-gap:10px; column-gap:18px; font-size:14.5px; margin-top:6px;}
+  .meta dt{color:var(--muted); font-weight:600;}
+  .deadline{font-weight:700; color:var(--warn);}
+
+  footer{max-width:1060px; margin:0 auto 40px; padding:0 20px; font-size:12.5px; color:var(--muted);}
+  .step-panel{display:none;}
+  .step-panel.show{display:block;}
+  @media print{
+    .sim-banner, header.portal, nav.steps, .actions, footer{display:none !important;}
+    body{background:#fff;}
+    .wrap{display:block;}
+  }
+</style>
+</head>
+<body>
+
+<div class="sim-banner">Training simulation &mdash; fictional provider &mdash; placeholder data only &mdash; not a real portal</div>
+
+<header class="portal">
+  <div class="crest" aria-hidden="true">NB</div>
+  <div class="brand">
+    <h1>Northbridge Communications</h1>
+    <p>Law enforcement request portal &middot; secure environment (simulated)</p>
+  </div>
+  <div class="spacer"></div>
+  <div class="drill" aria-label="Five minute drill timer">
+    <span class="label">Drill timer</span>
+    <span class="clock" id="clock">00:00</span>
+    <button type="button" id="timerBtn">Start</button>
+  </div>
+  <div class="session">Signed in: <strong>training.account@agency.example</strong></div>
+</header>
+
+<div class="wrap">
+  <nav class="steps" aria-label="Request steps">
+    <ol id="stepList">
+      <li data-step="1" class="active"><span class="n">1</span> Requester details</li>
+      <li data-step="2"><span class="n">2</span> Request type</li>
+      <li data-step="3"><span class="n">3</span> Target account</li>
+      <li data-step="4"><span class="n">4</span> Scope &amp; legal basis</li>
+      <li data-step="5"><span class="n">5</span> Review &amp; submit</li>
+    </ol>
+    <div class="demo-tools">
+      <button type="button" id="demoBtn">Load demo data</button>
+      <button type="button" class="quiet" id="resetBtn">Reset form</button>
+    </div>
+  </nav>
+
+  <main>
+    <form id="reqForm" novalidate>
+
+      <section class="card step-panel show" data-panel="1">
+        <h2>Requester details</h2>
+        <p class="sub">Identify yourself and your agency. In a real portal these details are verified against your registered agency account.</p>
+        <div class="grid">
+          <div class="field"><label for="agency">Agency <span class="req">*</span></label><input type="text" id="agency" required></div>
+          <div class="field"><label for="officer">Officer name <span class="req">*</span></label><input type="text" id="officer" required></div>
+          <div class="field"><label for="badge">Registered number / ID <span class="req">*</span></label><input type="text" id="badge" required></div>
+          <div class="field"><label for="email">Official agency email <span class="req">*</span></label><input type="email" id="email" required><span class="hint">Personal email addresses are rejected by real portals.</span></div>
+          <div class="field full"><label for="caseref">Agency case reference <span class="req">*</span></label><input type="text" id="caseref" required><span class="hint">Your internal occurrence or investigation number.</span></div>
+        </div>
+        <div class="actions"><span class="spacer"></span><button type="button" class="btn primary" data-next="2">Continue</button></div>
+        <p class="err" id="err1">Complete all required fields before continuing.</p>
+      </section>
+
+      <section class="card step-panel" data-panel="2">
+        <h2>Request type</h2>
+        <p class="sub">Choose what you are asking the provider to do. Preservation freezes; production obtains.</p>
+        <fieldset>
+          <label class="choice"><input type="radio" name="rtype" value="Preservation request" checked>
+            <span><span class="t">Preservation request</span><br><span class="d">Freeze existing account data pending legal process. No warrant required. Data is held for 90 days, renewable once on request.</span></span></label>
+          <label class="choice"><input type="radio" name="rtype" value="Records production">
+            <span><span class="t">Records production</span><br><span class="d">Obtain data under a court order, warrant or other compulsory instrument. Attach the instrument.</span></span></label>
+          <label class="choice"><input type="radio" name="rtype" value="Emergency disclosure">
+            <span><span class="t">Emergency disclosure</span><br><span class="d">Imminent risk of death or serious physical harm. Subject to provider review.</span></span></label>
+        </fieldset>
+        <div class="callout">Teaching point: the preservation request is its own legal instrument and starts its own 90-day clock. It is not the Australian preservation notice, which binds Australian carriers.</div>
+        <div class="actions"><button type="button" class="btn ghost" data-back="1">Back</button><span class="spacer"></span><button type="button" class="btn primary" data-next="3">Continue</button></div>
+      </section>
+
+      <section class="card step-panel" data-panel="3">
+        <h2>Target account</h2>
+        <p class="sub">Identify the account precisely. Imprecise identifiers are the most common reason requests fail.</p>
+        <div class="grid">
+          <div class="field"><label for="idtype">Identifier type <span class="req">*</span></label>
+            <select id="idtype">
+              <option>Numeric account ID</option>
+              <option>Username / handle</option>
+              <option>Email address</option>
+              <option>Phone number</option>
+              <option>Profile URL</option>
+            </select>
+            <span class="hint key">Prefer the numeric account ID: usernames change, the underlying ID does not.</span>
+          </div>
+          <div class="field"><label for="idvalue">Identifier value <span class="req">*</span></label><input type="text" id="idvalue" required></div>
+          <div class="field full"><label for="idnotes">Additional identifying detail (optional)</label><textarea id="idnotes" placeholder="e.g. display name observed, linked email or number, how the account was identified"></textarea></div>
+        </div>
+        <div class="actions"><button type="button" class="btn ghost" data-back="2">Back</button><span class="spacer"></span><button type="button" class="btn primary" data-next="4">Continue</button></div>
+        <p class="err" id="err3">Enter the identifier value before continuing.</p>
+      </section>
+
+      <section class="card step-panel" data-panel="4">
+        <h2>Scope &amp; legal basis</h2>
+        <p class="sub">Say exactly what should be preserved and on what basis. Preserve broadly; you will produce precisely later.</p>
+        <fieldset>
+          <label style="font-size:13.5px; font-weight:600; display:block; margin-bottom:9px;">Data categories to preserve <span class="req">*</span></label>
+          <div class="checks">
+            <label><input type="checkbox" name="scope" value="Basic subscriber information" checked> Basic subscriber information</label>
+            <label><input type="checkbox" name="scope" value="IP and login records" checked> IP and login records</label>
+            <label><input type="checkbox" name="scope" value="Message and communication metadata" checked> Message and communication metadata</label>
+            <label><input type="checkbox" name="scope" value="Stored content (messages, media, files)" checked> Stored content (messages, media, files)</label>
+            <label><input type="checkbox" name="scope" value="Payment and device records"> Payment and device records</label>
+          </div>
+        </fieldset>
+        <div class="grid" style="margin-top:18px;">
+          <div class="field"><label for="from">Date range from <span class="req">*</span></label><input type="date" id="from" required></div>
+          <div class="field"><label for="to">Date range to <span class="req">*</span></label><input type="date" id="to" required></div>
+          <div class="field full"><label for="basis">Legal basis <span class="req">*</span></label>
+            <select id="basis">
+              <option>Agency preservation request pending legal process (no warrant required)</option>
+              <option>Court order or warrant attached</option>
+              <option>Mutual legal assistance request</option>
+            </select>
+          </div>
+          <div class="field full"><label for="basisref">Basis reference / remarks</label><textarea id="basisref" placeholder="e.g. preservation pending application for a stored communications warrant; investigation of a serious offence"></textarea></div>
+        </div>
+        <div class="callout warn">Content cannot be read under a preservation request. It is frozen only. Obtaining it requires the production instrument.</div>
+        <div class="actions"><button type="button" class="btn ghost" data-back="3">Back</button><span class="spacer"></span><button type="button" class="btn primary" data-next="5" id="toReview">Continue</button></div>
+        <p class="err" id="err4">Select at least one data category and a date range.</p>
+      </section>
+
+      <section class="card step-panel" data-panel="5">
+        <h2>Review &amp; submit</h2>
+        <p class="sub">Check every field. An error here can cost you the data.</p>
+        <div class="review"><dl id="reviewList"></dl></div>
+        <label class="attest"><input type="checkbox" id="attest">
+          <span>I confirm I am an authorised officer of the named agency, this request relates to a genuine investigation, and the information provided is true and accurate. <strong>(Simulated attestation for training.)</strong></span></label>
+        <div class="actions"><button type="button" class="btn ghost" data-back="4">Back</button><span class="spacer"></span><button type="submit" class="btn primary">Submit preservation request</button></div>
+        <p class="err" id="err5">Tick the attestation to submit.</p>
+      </section>
+    </form>
+
+    <section class="card confirm" id="confirmPanel">
+      <div class="tick" aria-hidden="true">&#10003;</div>
+      <h2>Request lodged</h2>
+      <p class="sub">The provider has acknowledged receipt. Save this confirmation into the investigation file now.</p>
+      <div class="refbox">
+        <div class="k">Provider reference</div>
+        <div class="v" id="refNumber">NB-PRES-0000-000000</div>
+      </div>
+      <dl class="meta">
+        <dt>Lodged</dt><dd id="lodgedAt">&mdash;</dd>
+        <dt>Request type</dt><dd id="confType">&mdash;</dd>
+        <dt>Target identifier</dt><dd id="confTarget">&mdash;</dd>
+        <dt>Preservation expires</dt><dd><span class="deadline" id="expiry">&mdash;</span> &nbsp;(90 days &mdash; diarise today, renewable once)</dd>
+        <dt>Drill time</dt><dd id="drillResult">&mdash;</dd>
+      </dl>
+      <div class="callout" style="margin-top:20px;">Next steps: record this reference in the case file, diarise the expiry and a renewal review date, then begin the production paperwork. Preservation buys time; it does not get you the data.</div>
+      <div class="actions">
+        <button type="button" class="btn ghost" onclick="window.print()">Print / save confirmation</button>
+        <button type="button" class="btn ghost" id="newReq">Start a new request</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  Northbridge Communications is a fictional provider created for police training demonstrations. This page is a self-contained simulation: nothing is transmitted, stored or submitted anywhere. It is not affiliated with, and does not depict, any real company&rsquo;s systems.
+</footer>
+
+<script>
+(function(){
+  var current = 1;
+  var panels = document.querySelectorAll('.step-panel');
+  var navItems = document.querySelectorAll('#stepList li');
+
+  function show(step){
+    current = step;
+    panels.forEach(function(p){ p.classList.toggle('show', +p.dataset.panel === step); });
+    navItems.forEach(function(li){
+      var s = +li.dataset.step;
+      li.classList.toggle('active', s === step);
+      li.classList.toggle('done', s < step);
+    });
+    document.querySelectorAll('.err').forEach(function(e){ e.style.display = 'none'; });
+    if(step === 5) buildReview();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function val(id){ return document.getElementById(id).value.trim(); }
+
+  function validate(step){
+    if(step === 1){
+      var ok = ['agency','officer','badge','email','caseref'].every(function(id){ return val(id) !== ''; });
+      if(!ok) document.getElementById('err1').style.display = 'block';
+      return ok;
+    }
+    if(step === 3){
+      var ok3 = val('idvalue') !== '';
+      if(!ok3) document.getElementById('err3').style.display = 'block';
+      return ok3;
+    }
+    if(step === 4){
+      var any = document.querySelectorAll('input[name=scope]:checked').length > 0;
+      var ok4 = any && val('from') !== '' && val('to') !== '';
+      if(!ok4) document.getElementById('err4').style.display = 'block';
+      return ok4;
+    }
+    return true;
+  }
+
+  document.querySelectorAll('[data-next]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(validate(current)) show(+btn.dataset.next);
+    });
+  });
+  document.querySelectorAll('[data-back]').forEach(function(btn){
+    btn.addEventListener('click', function(){ show(+btn.dataset.back); });
+  });
+
+  function rtype(){
+    return document.querySelector('input[name=rtype]:checked').value;
+  }
+  function scopes(){
+    return Array.prototype.map.call(document.querySelectorAll('input[name=scope]:checked'), function(c){ return c.value; }).join('; ');
+  }
+
+  function buildReview(){
+    var rows = [
+      ['Agency', val('agency')], ['Officer', val('officer') + ' (' + val('badge') + ')'],
+      ['Agency email', val('email')], ['Case reference', val('caseref')],
+      ['Request type', rtype()],
+      ['Identifier', document.getElementById('idtype').value + ': ' + val('idvalue')],
+      ['Data categories', scopes()],
+      ['Date range', val('from') + ' to ' + val('to')],
+      ['Legal basis', document.getElementById('basis').value],
+      ['Remarks', val('basisref') || '\u2014']
+    ];
+    document.getElementById('reviewList').innerHTML = rows.map(function(r){
+      return '<dt>' + r[0] + '</dt><dd>' + escapeHtml(r[1]) + '</dd>';
+    }).join('');
+  }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+
+  document.getElementById('reqForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!document.getElementById('attest').checked){
+      document.getElementById('err5').style.display = 'block';
+      return;
+    }
+    var now = new Date();
+    var ref = 'NB-PRES-' + now.getFullYear() + '-' + String(Math.floor(100000 + Math.random()*900000));
+    var expiry = new Date(now.getTime() + 90*24*60*60*1000);
+    document.getElementById('refNumber').textContent = ref;
+    document.getElementById('lodgedAt').textContent = now.toLocaleString('en-AU', {dateStyle:'full', timeStyle:'short'});
+    document.getElementById('confType').textContent = rtype();
+    document.getElementById('confTarget').textContent = document.getElementById('idtype').value + ': ' + val('idvalue');
+    document.getElementById('expiry').textContent = expiry.toLocaleDateString('en-AU', {dateStyle:'full'});
+    document.getElementById('drillResult').textContent = document.getElementById('clock').textContent + (elapsed <= 300 ? ' \u2014 under five minutes' : ' \u2014 over five minutes');
+    stopTimer();
+    document.getElementById('reqForm').style.display = 'none';
+    document.getElementById('confirmPanel').style.display = 'block';
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  document.getElementById('newReq').addEventListener('click', function(){
+    document.getElementById('confirmPanel').style.display = 'none';
+    document.getElementById('reqForm').style.display = 'block';
+    resetForm();
+    show(1);
+  });
+
+  function resetForm(){
+    document.getElementById('reqForm').reset();
+    elapsed = 0; renderClock(); stopTimer();
+    document.getElementById('timerBtn').textContent = 'Start';
+  }
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    resetForm(); show(1);
+  });
+
+  document.getElementById('demoBtn').addEventListener('click', function(){
+    var set = function(id, v){ document.getElementById(id).value = v; };
+    set('agency', 'Queensland Police Service \u2014 Training Cohort');
+    set('officer', 'Constable Alex Citizen');
+    set('badge', 'TRN-40871');
+    set('email', 'alex.citizen@training.agency.example');
+    set('caseref', 'QP-TRN-2026-000123');
+    set('idvalue', '100045678912345');
+    set('idnotes', 'Account identified during OSINT phase; numeric ID captured from profile source per Module 4, Video 5.');
+    document.getElementById('idtype').selectedIndex = 0;
+    var today = new Date();
+    var past = new Date(today.getTime() - 30*24*60*60*1000);
+    var fmt = function(d){ return d.toISOString().slice(0,10); };
+    set('from', fmt(past)); set('to', fmt(today));
+    set('basisref', 'Preservation pending application for a stored communications warrant; serious offence investigation (training scenario).');
+  });
+
+  var elapsed = 0, ticking = null;
+  var clockEl = document.getElementById('clock');
+  function renderClock(){
+    var m = String(Math.floor(elapsed/60)).padStart(2,'0');
+    var s = String(elapsed%60).padStart(2,'0');
+    clockEl.textContent = m + ':' + s;
+    clockEl.classList.toggle('over', elapsed > 300);
+  }
+  function stopTimer(){
+    if(ticking){ clearInterval(ticking); ticking = null; document.getElementById('timerBtn').textContent = 'Resume'; }
+  }
+  document.getElementById('timerBtn').addEventListener('click', function(){
+    if(ticking){ stopTimer(); }
+    else{
+      ticking = setInterval(function(){ elapsed++; renderClock(); }, 1000);
+      this.textContent = 'Pause';
+    }
+  });
+  renderClock();
+})();
+</script>
+</body>
+</html>
